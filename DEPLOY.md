@@ -1,105 +1,80 @@
-# Deploy — lp.querotreinar.com (VPS Hostinger + Node)
+# Deploy: lp.querotreinar.com
 
-Guia para rodar esta landing page (Next.js, `output: standalone`) no seu **VPS da
-Hostinger** e apontar **lp.querotreinar.com** para ela.
+A landing page roda no **Coolify**, instalado no VPS da Hostinger. O deploy é
+**automático**: todo push na branch `main` do GitHub gera uma versão nova do site.
 
-> Substitua `SEU_IP_DO_VPS` pelo IP do seu VPS e use o usuário SSH do seu painel.
+## Como publicar uma mudança
 
----
-
-## 0. Pré-requisitos
-- VPS com acesso **SSH** (root ou sudo).
-- **Node.js 24+** e **Nginx** instalados (passos abaixo).
-- O código do projeto (via `git clone` ou upload).
-
----
-
-## 1. Conectar no VPS e instalar Node 24 + ferramentas
 ```bash
-ssh root@SEU_IP_DO_VPS
-
-# Node 24 via nvm
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
-export NVM_DIR="$HOME/.nvm"; . "$NVM_DIR/nvm.sh"
-nvm install 24 && nvm use 24 && nvm alias default 24
-
-# Nginx, PM2 e Certbot
-apt update && apt install -y nginx
-npm install -g pm2
-apt install -y certbot python3-certbot-nginx
+git add <arquivos>
+git commit -m "Descrição da mudança"
+git push origin HEAD:main
 ```
 
-## 2. Subir o código
-A forma mais fácil é versionar no GitHub e clonar. **Evite uma pasta com `:` no
-nome** (o `npm run` quebra). Ex.: use `/var/www/lp-querotreinar`.
-```bash
-mkdir -p /var/www && cd /var/www
-git clone <URL_DO_SEU_REPO> lp-querotreinar
-cd lp-querotreinar
-```
-> Se preferir sem git: suba a pasta do projeto **sem** `node_modules` e `.next` via SFTP.
+Pronto. O Coolify percebe o push, faz o build e troca o container. Leva **uns 7
+minutos** até a versão nova entrar no ar.
 
-## 3. Instalar dependências e buildar (standalone)
-```bash
-cd /var/www/lp-querotreinar
-npm install            # se falhar no postinstall do unrs-resolver, use: npm install --ignore-scripts
-npm run build:standalone
-```
-`build:standalone` roda o `next build` e copia `.next/static` + `public/` para
-dentro de `.next/standalone` (necessário, senão os assets dão 404).
+> A branch local deste projeto se chama `quero-treinar` e acompanha a `origin/main`,
+> por isso o push é `HEAD:main`.
 
-Teste rápido (Ctrl+C pra sair):
-```bash
-PORT=3000 HOSTNAME=127.0.0.1 node .next/standalone/server.js
+### Conferir se entrou no ar
+- Abra https://lp.querotreinar.com (recarregue sem cache se ainda mostrar a versão anterior).
+- Ou acompanhe pelo painel do Coolify (porta `8000` do VPS): em **Deployments**
+  aparece o commit sendo publicado e o log do build.
+
+### Arquivos estáticos (vídeos, imagens, CSS)
+O navegador guarda em cache o que está em `public/`. Ao **trocar o conteúdo** de
+um arquivo mantendo o mesmo nome, mude o `?v=` na referência, em `public/lp.html`
+por exemplo:
+
+```html
+<link rel="stylesheet" href="assets/lp.css?v=34"/>
+clip: "assets/world/hero.mp4?v=2"
 ```
 
-## 4. Manter rodando com PM2
-```bash
-pm2 start ecosystem.config.js
-pm2 save
-pm2 startup            # rode o comando que ele imprimir (para subir no boot)
-pm2 logs lp-querotreinar   # ver logs
-```
-O app fica escutando em `127.0.0.1:3000` (só local; o Nginx é a porta pública).
+Sem isso, quem já visitou o site continua vendo a versão antiga.
 
-## 5. Nginx (proxy reverso)
-```bash
-cp deploy/nginx-lp.conf /etc/nginx/sites-available/lp.querotreinar.com
-ln -s /etc/nginx/sites-available/lp.querotreinar.com /etc/nginx/sites-enabled/
-nginx -t && systemctl reload nginx
-```
+## Como está montado
 
-## 6. DNS — apontar o subdomínio (painel da Hostinger)
-No **hPanel da Hostinger** → **Domínios → querotreinar.com → DNS / Zona DNS**,
-crie um registro:
+| Peça | O que faz |
+|------|-----------|
+| **GitHub** (`autoblex-wq/lp-querotreinar`, branch `main`) | Fonte do deploy |
+| **Coolify** | Faz o build com **Nixpacks** (Node 22) e roda o app na porta `3000` |
+| **Traefik** (`coolify-proxy`) | Recebe `lp.querotreinar.com`, cuida do HTTPS e repassa para o app |
+| **Next.js** | Serve `public/`. A raiz `/` é reescrita para `public/lp.html` (ver `next.config.ts`) |
 
-| Tipo | Nome | Valor / Aponta para | TTL |
-|------|------|---------------------|-----|
-| A    | `lp` | `SEU_IP_DO_VPS`      | 3600 |
+A página que o visitante vê é o HTML estático **`public/lp.html`**, junto com
+`public/aluno.html` e o que está em `public/assets/` e `public/videos/`. Os
+componentes React em `src/` não aparecem na raiz.
 
-> Se for VPS da própria Hostinger, o IP está no painel do VPS. Propagação: alguns minutos a algumas horas.
+### DNS
+Registro **A** `lp` → IP do VPS, no hPanel da Hostinger (Domínios → querotreinar.com → DNS).
+O certificado HTTPS é emitido e renovado sozinho pelo Coolify/Traefik.
 
-## 7. HTTPS (SSL grátis — Let's Encrypt)
-Depois que o DNS propagar (o `lp.querotreinar.com` já resolve pro IP):
-```bash
-certbot --nginx -d lp.querotreinar.com
-```
-O Certbot configura o HTTPS e a renovação automática. Pronto: **https://lp.querotreinar.com** 🎉
+## Se o deploy não rodar sozinho
+1. No painel do Coolify, abra a aplicação da LP e clique em **Redeploy**.
+2. Se falhar, veja o log do build na aba **Deployments**.
+3. Confira em **Configuration → Git Source** se a branch ainda é `main` e se o
+   auto-deploy (webhook do GitHub) está ligado.
 
----
+## Método antigo (não usar)
+Antes do Coolify o site rodava com **PM2 + Nginx** na pasta `/var/www/lp-querotreinar`.
+Esse caminho está **desativado**: o Nginx do VPS fica parado (o Traefik ocupa as
+portas 80/443) e aquela pasta está parada num commit antigo. Rodar `git pull` ou
+`pm2` lá **não atualiza o site**.
 
-## Atualizar o site depois de mudanças
-```bash
-cd /var/www/lp-querotreinar
-git pull
-npm install            # só se mudaram dependências
-npm run build:standalone
-pm2 restart lp-querotreinar
-```
+Os arquivos daquela época continuam no repositório e o Coolify não usa nenhum deles:
+`ecosystem.config.js`, `deploy/nginx-lp.conf`, `Dockerfile` e o script `build:standalone`.
 
 ## Dicas
-- **Firewall:** libere as portas 80 e 443 (`ufw allow 'Nginx Full'`).
-- **Vídeos pesados (~114MB):** funcionam, mas se ficar lento, vale mover os
-  vídeos para um CDN/serviço de vídeo (Cloudflare Stream, Bunny, etc.) depois.
-- **Porta em uso:** mude `PORT` no `ecosystem.config.js` (e no Nginx) se a 3000
-  já estiver ocupada.
+- **Vídeos pesados:** os vídeos somam dezenas de MB. Se o carregamento ficar lento,
+  dá para mover para um CDN ou serviço de vídeo (Cloudflare Stream, Bunny etc.).
+- **Vídeo de entrada (rolagem):** `public/assets/world/hero.mp4` (desktop, 1920×1080)
+  e `hero-mobile.mp4` (celular, 720×1280). Eles avançam com a rolagem, então precisam
+  de quadro-chave curto para não travar. Ao trocar, exporte assim:
+  ```bash
+  ffmpeg -i ORIGINAL.mp4 -an -vf "scale=1920:1080,fps=24,format=yuv420p" \
+    -c:v libx264 -preset slow -crf 23 -g 6 -keyint_min 6 -sc_threshold 0 \
+    -movflags +faststart public/assets/world/hero.mp4
+  ```
+  (Para o celular, use `scale=720:1280`.) Depois suba o `?v=` em `lp.html`.
