@@ -24,7 +24,7 @@ try {
 } catch (e) {}
 </script>
 <link rel="stylesheet" href="assets/scroll-scrub.css"/>
-<link rel="stylesheet" href="assets/lp.css?v=35"/>
+<link rel="stylesheet" href="assets/lp.css?v=36"/>
 <title>Quero Treinar — Saúde manda em tudo</title>
 <meta name="description" content="O app de treino e dieta com a sua marca. Do primeiro treino ao pagamento. Para Personal Trainers e Nutricionistas."/>
 <meta name="keywords" content="app de treino,app de dieta,personal trainer,nutricionista,treino com vídeo,dieta TACO,anamnese,gamificação,white label,app com a sua marca,pagamentos,PIX,acompanhamento"/>
@@ -350,6 +350,11 @@ try {
   <img src="" alt=""/>
 </div>
 
+<!-- Seta pulsando: avisa que é preciso rolar para o vídeo andar -->
+<div class="qt-scroll-hint" aria-hidden="true">
+  <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div>
+
 <!-- Botões de download fixos no canto inferior durante o vídeo de entrada -->
 <div class="qt-stores qt-stores--float" role="group" aria-label="Baixar o app">
   <a class="qt-store qt-store--apple" href="https://apps.apple.com/br/app/quero-treinar/id6822551392" target="_blank" rel="noopener noreferrer" aria-label="Baixar o Quero Treinar na App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Baixar na</small><b>App Store</b></span></a>
@@ -482,10 +487,13 @@ window.QT_SCENES = [
 (function () {
   var box = document.querySelector(".qt-stores--float");
   var hero = document.querySelector("#inicio");
+  var hint = document.querySelector(".qt-scroll-hint");
   if (!box || !hero) return;
   var tick = false;
   function update() {
     tick = false;
+    /* A seta some assim que a pessoa começa a rolar (e volta no topo). */
+    if (hint) hint.classList.toggle("is-hidden", (window.scrollY || window.pageYOffset) > window.innerHeight * 0.15);
     var fim = hero.getBoundingClientRect().bottom;
     /* Some quando a parte branca começa a aparecer. */
     box.classList.toggle("is-hidden", fim < window.innerHeight);

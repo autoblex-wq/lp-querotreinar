@@ -1044,3 +1044,38 @@ a:hover { color: var(--lp-glow); }
 /* 3) Rodapé */
 #globalfooter .qt-stores { margin: 0 auto 1.8em; }
 #globalfooter .qt-baixe-label { color: #9db36f; font-size: 0.8em; font-weight: 600; margin-bottom: 0.7em; }
+
+/* ---------- Seta "role para baixo" na primeira tela ---------- */
+.qt-scroll-hint {
+  position: fixed;
+  left: 50%;
+  bottom: max(26px, env(safe-area-inset-bottom));
+  z-index: 65;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-left: -26px;
+  border-radius: 50%;
+  color: #e8dcc2;
+  background: color-mix(in srgb, #05050b 55%, transparent);
+  border: 1px solid color-mix(in srgb, #e8dcc2 40%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+  animation: qt-hint-pulse 1.6s ease-in-out infinite;
+  transition: opacity 0.4s ease, visibility 0s linear 0s;
+}
+.qt-scroll-hint svg { width: 26px; height: 26px; animation: qt-hint-bob 1.6s ease-in-out infinite; }
+.qt-scroll-hint.is-hidden { opacity: 0; visibility: hidden; transition: opacity 0.4s ease, visibility 0s linear 0.4s; }
+@keyframes qt-hint-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(232, 220, 194, 0.45); }
+  60% { box-shadow: 0 0 0 14px rgba(232, 220, 194, 0); }
+}
+@keyframes qt-hint-bob {
+  0%, 100% { transform: translateY(-3px); }
+  50% { transform: translateY(4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qt-scroll-hint, .qt-scroll-hint svg { animation: none; }
+}
