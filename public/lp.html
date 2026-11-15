@@ -17,9 +17,16 @@ try {
     document.documentElement.classList.add("qt-anim");
   }
 } catch (e) {}
+/* Celular: mostra só o botão da loja do próprio aparelho. */
+try {
+  var ua = navigator.userAgent || "";
+  var iPadOS = navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+  if (/iPhone|iPad|iPod/.test(ua) || iPadOS) document.documentElement.classList.add("qt-ios");
+  else if (/Android/i.test(ua)) document.documentElement.classList.add("qt-android");
+} catch (e) {}
 </script>
 <link rel="stylesheet" href="assets/scroll-scrub.css"/>
-<link rel="stylesheet" href="assets/lp.css?v=33"/>
+<link rel="stylesheet" href="assets/lp.css?v=34"/>
 <title>Quero Treinar — Saúde manda em tudo</title>
 <meta name="description" content="O app de treino e dieta com a sua marca. Do primeiro treino ao pagamento. Para Personal Trainers e Nutricionistas."/>
 <meta name="keywords" content="app de treino,app de dieta,personal trainer,nutricionista,treino com vídeo,dieta TACO,anamnese,gamificação,white label,app com a sua marca,pagamentos,PIX,acompanhamento"/>
@@ -39,7 +46,7 @@ try {
 <section class="scroll-scrub" style="--ss-accent:#a6be7c;--ss-bg:#05050b;--ss-ink:#ffffff;--ss-muted:#b3b3b3;--ss-scrim:#05050b">
   <div class="scroll-scrub__stage">
     <div aria-hidden="true" class="scroll-scrub__media">
-      <figure class="scroll-scrub__layer scroll-scrub__layer--scene" data-scroll-scrub-layer style="--ss-mobile-position:50% 50%;--ss-object-position:50% 50%"><picture class="scroll-scrub__picture"><source media="(hover: none) and (pointer: coarse), (max-width: 860px)" srcset="assets/world/hero-mobile-poster.jpg"/><img alt="" class="scroll-scrub__poster" decoding="async" fetchpriority="high" loading="eager" src="assets/world/hero-poster.jpg"/></picture></figure>
+      <figure class="scroll-scrub__layer scroll-scrub__layer--scene" data-scroll-scrub-layer style="--ss-mobile-position:50% 50%;--ss-object-position:50% 50%"><picture class="scroll-scrub__picture"><source media="(hover: none) and (pointer: coarse), (max-width: 860px)" srcset="assets/world/hero-mobile-poster.jpg?v=2"/><img alt="" class="scroll-scrub__poster" decoding="async" fetchpriority="high" loading="eager" src="assets/world/hero-poster.jpg?v=2"/></picture></figure>
     </div>
     <div aria-hidden="true" class="scroll-scrub__scrim"></div>
   </div>
@@ -207,6 +214,16 @@ try {
 
 </div>
 
+<!-- Baixe o app (meio da página) -->
+<section class="lp-baixe" id="baixar" aria-label="Baixe o app">
+  <h2>Baixe o app <span class="f-hand">Quero Treinar</span></h2>
+  <p>Treinos, dietas e evolução na palma da mão. Disponível para iPhone e Android.</p>
+  <div class="qt-stores " role="group" aria-label="Baixar o app">
+    <a class="qt-store qt-store--apple" href="https://apps.apple.com/br/app/quero-treinar/id6822551392" target="_blank" rel="noopener noreferrer" aria-label="Baixar o Quero Treinar na App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Baixar na</small><b>App Store</b></span></a>
+    <a class="qt-store qt-store--play" href="https://play.google.com/store/apps/details?id=com.querotreinar.app" target="_blank" rel="noopener noreferrer" aria-label="Baixar o Quero Treinar no Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 1.8 13.4 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#ffce00" d="m16.8 8.6 3.6 2.1c.9.5.9 2.1 0 2.6l-3.6 2.1L13.4 12z"/><path fill="#00f076" d="M3.6 1.8c.4-.2.8-.2 1.2 0l12 6.8-3.4 3.4z"/><path fill="#f83c4b" d="M13.4 12l3.4 3.4-12 6.8c-.4.2-.8.2-1.2 0z"/></svg><span><small>Disponível no</small><b>Google Play</b></span></a>
+  </div>
+</section>
+
 <!-- Fluxo normal do site após a animação (copiado de lp.querotreinar.com) -->
 <section id="nutri-ia" class="lp-static">
   <div class="lp-container">
@@ -325,6 +342,11 @@ try {
         </ul>
       </li>
     </ul>
+    <p class="qt-baixe-label">Baixe o app</p>
+    <div class="qt-stores " role="group" aria-label="Baixar o app">
+      <a class="qt-store qt-store--apple" href="https://apps.apple.com/br/app/quero-treinar/id6822551392" target="_blank" rel="noopener noreferrer" aria-label="Baixar o Quero Treinar na App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Baixar na</small><b>App Store</b></span></a>
+      <a class="qt-store qt-store--play" href="https://play.google.com/store/apps/details?id=com.querotreinar.app" target="_blank" rel="noopener noreferrer" aria-label="Baixar o Quero Treinar no Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 1.8 13.4 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#ffce00" d="m16.8 8.6 3.6 2.1c.9.5.9 2.1 0 2.6l-3.6 2.1L13.4 12z"/><path fill="#00f076" d="M3.6 1.8c.4-.2.8-.2 1.2 0l12 6.8-3.4 3.4z"/><path fill="#f83c4b" d="M13.4 12l3.4 3.4-12 6.8c-.4.2-.8.2-1.2 0z"/></svg><span><small>Disponível no</small><b>Google Play</b></span></a>
+    </div>
     <p class="copyright">© <span id="qt-ano">2026</span> Quero Treinar · Saúde manda em tudo!</p>
   </div>
 </section>
@@ -332,6 +354,12 @@ try {
 <div class="lp-lightbox" id="lp-lightbox" role="dialog" aria-label="Imagem ampliada">
   <button type="button" class="lp-lightbox-close" aria-label="Fechar">✕</button>
   <img src="" alt=""/>
+</div>
+
+<!-- Botões de download fixos no canto inferior durante o vídeo de entrada -->
+<div class="qt-stores qt-stores--float" role="group" aria-label="Baixar o app">
+  <a class="qt-store qt-store--apple" href="https://apps.apple.com/br/app/quero-treinar/id6822551392" target="_blank" rel="noopener noreferrer" aria-label="Baixar o Quero Treinar na App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Baixar na</small><b>App Store</b></span></a>
+  <a class="qt-store qt-store--play" href="https://play.google.com/store/apps/details?id=com.querotreinar.app" target="_blank" rel="noopener noreferrer" aria-label="Baixar o Quero Treinar no Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 1.8 13.4 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#ffce00" d="m16.8 8.6 3.6 2.1c.9.5.9 2.1 0 2.6l-3.6 2.1L13.4 12z"/><path fill="#00f076" d="M3.6 1.8c.4-.2.8-.2 1.2 0l12 6.8-3.4 3.4z"/><path fill="#f83c4b" d="M13.4 12l3.4 3.4-12 6.8c-.4.2-.8.2-1.2 0z"/></svg><span><small>Disponível no</small><b>Google Play</b></span></a>
 </div>
 
 </main>
@@ -453,8 +481,26 @@ try {
    metade final do cap3 — o voo de chegada à arena terminando no pódio; Gestão
    parte do pódio (início do cap4) até o painel de controle. */
 window.QT_SCENES = [
-  { clip: "assets/world/hero.mp4", mobileClip: "assets/world/hero-mobile.mp4", linger: 0, endEarly: true },
+  { clip: "assets/world/hero.mp4?v=2", mobileClip: "assets/world/hero-mobile.mp4?v=2", linger: 0, endEarly: true },
 ];
+</script>
+<script>
+(function () {
+  var box = document.querySelector(".qt-stores--float");
+  var hero = document.querySelector("#inicio");
+  if (!box || !hero) return;
+  var tick = false;
+  function update() {
+    tick = false;
+    var fim = hero.getBoundingClientRect().bottom;
+    box.classList.toggle("is-hidden", fim < window.innerHeight * 0.6);
+  }
+  window.addEventListener("scroll", function () {
+    if (!tick) { tick = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+})();
 </script>
 <script src="assets/site.js?v=9"></script>
 <script src="assets/anime.umd.min.js" defer></script>

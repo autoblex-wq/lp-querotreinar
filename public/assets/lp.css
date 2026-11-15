@@ -941,3 +941,87 @@ a:hover { color: var(--lp-glow); }
    ficava abaixo das seções seguintes (z-index 20–40). Sobe a seção inteira
    — ela não sobrepõe as seguintes; o lightbox (90) continua por cima. */
 .scroll-scrub { z-index: 50; }
+
+/* ---------- Vídeo de entrada novo (10 s, nov/2026) ----------
+   O notebook e o celular já fazem parte do vídeo: as imagens que flutuavam
+   por cima ficam ocultas. O trilho mantém a altura para o vídeo ter a mesma
+   rolagem. */
+.lp-hero-stage-wrap .lp-screenshots { visibility: hidden; }
+
+/* ---------- Botões de download (App Store / Google Play) ---------- */
+.qt-stores { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.qt-store {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 172px;
+  padding: 9px 18px 9px 14px;
+  border-radius: 14px;
+  background: #000;
+  border: 1px solid color-mix(in srgb, #ffffff 34%, transparent);
+  color: #fff;
+  text-decoration: none;
+  text-shadow: none;
+  line-height: 1.1;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.qt-store:hover { color: #fff; border-color: var(--lp-green-link); background: #0b0b0b; transform: translateY(-2px); }
+.qt-store:active { transform: scale(0.97); }
+.qt-store:focus-visible { outline: 2px solid var(--lp-green-link); outline-offset: 3px; }
+.qt-store svg { width: 26px; height: 26px; flex: 0 0 auto; }
+.qt-store span { display: flex; flex-direction: column; text-align: left; }
+.qt-store small { font-size: 11px; font-weight: 400; letter-spacing: 0.02em; opacity: 0.85; }
+.qt-store b { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
+
+/* No celular, mostra só a loja do próprio aparelho (classe posta pelo JS). */
+.qt-ios .qt-store--play,
+.qt-android .qt-store--apple { display: none; }
+
+/* 1) Fixo no canto inferior do vídeo de entrada */
+.qt-stores--float {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 70;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s linear 0s;
+}
+.qt-stores--float.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s linear 0.35s;
+}
+.lp-lightbox.open ~ .qt-stores--float { display: none; }
+@media (max-width: 760px) {
+  .qt-stores--float {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(14px, env(safe-area-inset-bottom));
+    gap: 8px;
+  }
+  .qt-stores--float .qt-store { min-width: 0; padding: 7px 14px 7px 11px; border-radius: 12px; }
+  .qt-stores--float .qt-store svg { width: 22px; height: 22px; }
+  .qt-stores--float .qt-store b { font-size: 16px; }
+  .qt-stores--float .qt-store small { font-size: 10px; }
+}
+
+/* 2) Faixa no meio da página */
+.lp-baixe {
+  position: relative;
+  z-index: 20;
+  padding: 72px 20px;
+  text-align: center;
+  background: #0b0b10;
+  border-top: 1px solid color-mix(in srgb, #ffffff 8%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, #ffffff 8%, transparent);
+}
+.lp-baixe h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 600; margin: 0 0 10px; color: #fff; }
+.lp-baixe p { max-width: 560px; margin: 0 auto 26px; color: var(--lp-smoke); font-size: 18px; line-height: 1.5; }
+
+/* 3) Rodapé */
+#globalfooter .qt-stores { margin: 0 auto 1.8em; }
+#globalfooter .qt-baixe-label { color: #9db36f; font-size: 0.8em; font-weight: 600; margin-bottom: 0.7em; }
