@@ -943,10 +943,29 @@ a:hover { color: var(--lp-glow); }
 .scroll-scrub { z-index: 50; }
 
 /* ---------- Vídeo de entrada novo (10 s, nov/2026) ----------
-   O notebook e o celular já fazem parte do vídeo: as imagens que flutuavam
-   por cima ficam ocultas. O trilho mantém a altura para o vídeo ter a mesma
-   rolagem. */
-.lp-hero-stage-wrap .lp-screenshots { visibility: hidden; }
+   1) Trilho: só o vídeo, sem texto por cima. O vídeo (que já traz logo,
+      frase e aparelhos) avança por toda essa altura e termina quando o
+      bloco do texto começa a entrar (endAt em lp.html).
+   2) Bloco do texto: sobe por cima da última imagem com um degradê que
+      escurece até o fundo da página e termina onde começa a parte branca. */
+#inicio { padding-bottom: 0; }
+.lp-hero-trilho { height: 380vh; }
+.lp-hero-sheet {
+  position: relative;
+  padding: 46vh 0 14vh;
+  background: linear-gradient(
+    to bottom,
+    rgba(5, 5, 11, 0) 0,
+    rgba(5, 5, 11, 0.55) 18vh,
+    rgba(5, 5, 11, 0.92) 36vh,
+    #05050b 48vh
+  );
+}
+.lp-hero-sheet .lp-hero { padding-top: 0; }
+@media (max-width: 760px) {
+  .lp-hero-trilho { height: 340vh; }
+  .lp-hero-sheet { padding: 40vh 0 12vh; }
+}
 
 /* ---------- Botões de download (App Store / Google Play) ---------- */
 .qt-stores { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }

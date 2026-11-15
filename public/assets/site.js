@@ -48,7 +48,7 @@
     var items = SCENES.map(function (s, i) {
       return {
         clip: s.clip, mobileClip: s.mobileClip, linger: s.linger,
-        from: s.from, to: s.to, endEarly: s.endEarly,
+        from: s.from, to: s.to, endEarly: s.endEarly, endAt: s.endAt, endAtTop: null,
         textIn: s.textIn, textOut: s.textOut,
         layer: layers[i], band: bands[i],
         pin: bands[i] ? bands[i].querySelector(".scroll-scrub__chapter-pin") : null,
@@ -83,6 +83,10 @@
         var r = it.band.getBoundingClientRect();
         it.start = r.top + y - sectionTop;
         it.end = it.start + r.height;
+        /* endAt: o vídeo chega ao fim no instante em que esse elemento começa
+           a entrar pela base da tela. */
+        var stop = it.endAt ? document.querySelector(it.endAt) : null;
+        it.endAtTop = stop ? stop.getBoundingClientRect().top + y - sectionTop : null;
       });
       var last = items[items.length - 1];
       total = Math.max(last ? last.end : vh, vh);
@@ -199,7 +203,9 @@
         if (s >= it.start) activeIdx = i;
         /* endEarly: o vídeo chega ao fim uma tela antes do fim da faixa,
            então a seção seguinte entra já com o clipe terminado. */
-        var span = it.end - it.start - (it.endEarly ? vh : 0);
+        var span = it.endAtTop !== null
+          ? it.endAtTop - vh - it.start
+          : it.end - it.start - (it.endEarly ? vh : 0);
         var h = Math.max(span, 1);
         var progress = clamp((s - it.start) / h);
         var eased = it.linger ? lingerEase(progress, it.linger) : progress;
