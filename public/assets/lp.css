@@ -949,7 +949,7 @@ a:hover { color: var(--lp-glow); }
    2) Bloco do texto: sobe por cima da última imagem com um degradê que
       escurece até o fundo da página e termina onde começa a parte branca. */
 #inicio { padding-bottom: 0; }
-.lp-hero-trilho { height: 380vh; }
+.lp-hero-trilho { height: 250vh; }
 .lp-hero-sheet {
   position: relative;
   padding: 46vh 0 14vh;
@@ -963,7 +963,7 @@ a:hover { color: var(--lp-glow); }
 }
 .lp-hero-sheet .lp-hero { padding-top: 0; }
 @media (max-width: 760px) {
-  .lp-hero-trilho { height: 340vh; }
+  .lp-hero-trilho { height: 200vh; }
   .lp-hero-sheet { padding: 40vh 0 12vh; }
 }
 
