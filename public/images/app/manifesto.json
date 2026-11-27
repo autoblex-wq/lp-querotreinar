@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-11-27T22:08:29.499Z",
+  "geradoEm": "2026-11-27T22:54:33.036Z",
   "telas": {
     "p-inicio": {
       "ref": "personal-painel@computador",
@@ -212,6 +212,119 @@
       "ref": "aluno-ajuda@celular",
       "peca": "Figurinha ilustrativa de ajuda",
       "arquivo": "f-ajuda.webp"
+    }
+  },
+  "relogio": {
+    "apple": {
+      "inicio": {
+        "peca": "relogio-apple.inicio",
+        "arquivo": "w-apple-inicio.webp",
+        "largura": 474,
+        "altura": 579,
+        "recortada": false
+      },
+      "serie": {
+        "peca": "relogio-apple.serie",
+        "arquivo": "w-apple-serie.webp",
+        "largura": 474,
+        "altura": 579,
+        "recortada": false
+      },
+      "descanso": {
+        "peca": "relogio-apple.descanso",
+        "arquivo": "w-apple-descanso.webp",
+        "largura": 474,
+        "altura": 579,
+        "recortada": false
+      },
+      "exercicios": {
+        "peca": "relogio-apple.lista",
+        "arquivo": "w-apple-exercicios.webp",
+        "largura": 474,
+        "altura": 579,
+        "recortada": false
+      },
+      "cardio": {
+        "peca": "relogio-apple.cardio",
+        "arquivo": "w-apple-cardio.webp",
+        "largura": 474,
+        "altura": 579,
+        "recortada": false
+      }
+    },
+    "android": {
+      "inicio": {
+        "peca": "relogio-android.inicio",
+        "arquivo": "w-android-inicio.webp",
+        "largura": 480,
+        "altura": 480,
+        "recortada": false
+      },
+      "serie": {
+        "peca": "relogio-android.serie",
+        "arquivo": "w-android-serie.webp",
+        "largura": 480,
+        "altura": 480,
+        "recortada": false
+      },
+      "descanso": {
+        "peca": "relogio-android.descanso",
+        "arquivo": "w-android-descanso.webp",
+        "largura": 480,
+        "altura": 480,
+        "recortada": false
+      },
+      "exercicios": {
+        "peca": "relogio-android.lista",
+        "arquivo": "w-android-exercicios.webp",
+        "largura": 480,
+        "altura": 480,
+        "recortada": false
+      },
+      "cardio": {
+        "peca": "relogio-android.cardio",
+        "arquivo": "w-android-cardio.webp",
+        "largura": 480,
+        "altura": 480,
+        "recortada": false
+      }
+    },
+    "xiaomi": {
+      "inicio": {
+        "peca": "relogio-xiaomi.inicio",
+        "arquivo": "w-xiaomi-inicio.webp",
+        "largura": 480,
+        "altura": 480,
+        "recortada": true
+      },
+      "serie": {
+        "peca": "relogio-xiaomi.serie",
+        "arquivo": "w-xiaomi-serie.webp",
+        "largura": 480,
+        "altura": 480,
+        "recortada": true
+      },
+      "descanso": {
+        "peca": "relogio-xiaomi.descanso",
+        "arquivo": "w-xiaomi-descanso.webp",
+        "largura": 480,
+        "altura": 480,
+        "recortada": true
+      },
+      "exercicios": {
+        "peca": "relogio-xiaomi.lista",
+        "arquivo": "w-xiaomi-exercicios.webp",
+        "largura": 480,
+        "altura": 480,
+        "recortada": true
+      },
+      "cardio": {
+        "peca": "relogio-xiaomi.cardio",
+        "arquivo": "w-xiaomi-cardio.webp",
+        "largura": 480,
+        "altura": 480,
+        "recortada": true
+      }
     }
   }
 }

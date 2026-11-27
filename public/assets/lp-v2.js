@@ -12,7 +12,6 @@
   var top = document.querySelector(".qt-top");
   var hint = document.querySelector(".qt-scroll-hint");
   var mbar = document.querySelector(".qt-mbar");
-  var heroText = document.getElementById("hero-texto");
   var finalCta = document.getElementById("cta");
 
   /* ---------- 1 e 2: estado ligado à rolagem ---------- */
@@ -23,14 +22,13 @@
     var vh = window.innerHeight;
     if (top) top.classList.toggle("is-solid", y > 40);
     if (hint) hint.classList.toggle("is-hidden", y > vh * 0.15);
-    if (mbar && heroText) {
-      // Aparece quando os botões do herói já saíram da tela; some no convite
-      // final, que tem os próprios botões.
-      var heroBottom = heroText.getBoundingClientRect().bottom;
+    if (mbar) {
+      // Aparece quando o texto do herói (preso na tela) já sumiu; some no
+      // convite final, que tem os próprios botões.
       var finalTop = finalCta ? finalCta.getBoundingClientRect().top : Infinity;
       var finalBottom = finalCta ? finalCta.getBoundingClientRect().bottom : Infinity;
       var onFinal = finalTop < vh * 0.85 && finalBottom > 0;
-      mbar.classList.toggle("is-on", heroBottom < vh * 0.35 && !onFinal);
+      mbar.classList.toggle("is-on", y > vh * 0.45 && !onFinal);
     }
   }
   window.addEventListener("scroll", function () {
@@ -201,4 +199,7 @@
     }, { passive: false });
     box.addEventListener("touchend", function () { if (scale === 1) { tx = 0; ty = 0; apply(); } });
   }
+
+  var ano = document.getElementById("qt-ano");
+  if (ano) ano.textContent = String(new Date().getFullYear());
 })();

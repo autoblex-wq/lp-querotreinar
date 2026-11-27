@@ -106,5 +106,57 @@ for (const [ref, nomes] of Object.entries(FIGURINHAS)) {
   }
 }
 
+/* App do relógio (categoria "relogio"): a tela pura de cada modelo, sem a
+   moldura — a moldura é desenhada no CSS da página, igual nos três modelos.
+   Peças estáveis: relogio-<modelo>.<inicio|serie|descanso|lista|cardio>.
+   Quando o modelo não traz a peça "Tela…" separada (Xiaomi), recorta o
+   círculo da tela de dentro do relógio inteiro. */
+const RELOGIOS = ["apple", "android", "xiaomi"];
+const TELAS_RELOGIO = { inicio: "inicio", serie: "serie", descanso: "descanso", lista: "exercicios", cardio: "cardio" };
+manifesto.relogio = {};
+
+const recortarTelaRedonda = async (buf) => {
+  const img = sharp(buf);
+  const { data, info } = await img.clone().raw().ensureAlpha().toBuffer({ resolveWithObject: true });
+  const { width: W, height: H, channels: C } = info;
+  const opaco = (x, y) => data[(y * W + x) * C + 3] > 250;
+  const cx = Math.floor(W / 2) - 20;
+  let topo = -1, base = -1;
+  for (let y = 0; y < H; y++) if (opaco(cx, y)) { if (topo < 0) topo = y; base = y; }
+  const cy = Math.round((topo + base) / 2);
+  let esq = 0;
+  while (esq < W && !opaco(esq, cy)) esq++;
+  const borda = Math.round((base - topo + 1) * 0.034); // aro do relógio (21 px a 3x)
+  const lado = base - topo + 1 - borda * 2;
+  const mascara = Buffer.from(`<svg width="${lado}" height="${lado}"><circle cx="${lado / 2}" cy="${lado / 2}" r="${lado / 2}"/></svg>`);
+  return sharp(await img.extract({ left: esq + borda, top: topo + borda, width: lado, height: lado }).png().toBuffer())
+    .composite([{ input: mascara, blend: "dest-in" }])
+    .png()
+    .toBuffer();
+};
+
+for (const modelo of RELOGIOS) {
+  const ref = `relogio-${modelo}@celular`;
+  if (!porRef[ref]) { console.warn(`! página não encontrada: ${ref}`); continue; }
+  const { pecas } = await json(`${API}/paginas/${encodeURIComponent(ref)}`);
+  const porId = Object.fromEntries(pecas.map((x) => [x.id, x]));
+  const desce = (x, raiz) => { for (let p = x; p; p = porId[p.pai]) if (p.pai === raiz) return true; return false; };
+  manifesto.relogio[modelo] = {};
+  for (const [chave, nome] of Object.entries(TELAS_RELOGIO)) {
+    const relogio = porId[`relogio-${modelo}.${chave}`];
+    if (!relogio) { console.warn(`! peça não encontrada: relogio-${modelo}.${chave}`); continue; }
+    const tela = pecas.find((x) => /^Tela/.test(x.nome || "") && desce(x, relogio.id));
+    let buf = await bytes((tela || relogio).png);
+    if (!tela) buf = await recortarTelaRedonda(buf);
+    const arq = `w-${modelo}-${nome}.webp`;
+    const info = await sharp(buf)
+      .resize({ width: 480, withoutEnlargement: true })
+      .webp({ quality: 86, alphaQuality: 90 })
+      .toFile(path.join(destino, arq));
+    manifesto.relogio[modelo][nome] = { peca: relogio.id, arquivo: arq, largura: info.width, altura: info.height, recortada: !tela };
+    console.log(`relog ${arq.padEnd(22)} ${info.width}x${info.height} ${(info.size / 1024).toFixed(0)}k${tela ? "" : " (recortada)"}`);
+  }
+}
+
 await writeFile(path.join(destino, "manifesto.json"), JSON.stringify(manifesto, null, 2) + "\n");
-console.log(`\nOK — ${Object.keys(manifesto.telas).length} telas e ${Object.keys(manifesto.figurinhas).length} figurinhas em public/images/app/`);
+console.log(`\nOK — ${Object.keys(manifesto.telas).length} telas, ${Object.keys(manifesto.figurinhas).length} figurinhas e ${Object.values(manifesto.relogio).reduce((n, m) => n + Object.keys(m).length, 0)} telas de relógio em public/images/app/`);

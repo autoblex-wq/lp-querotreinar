@@ -23,8 +23,8 @@ try {
   else if (/Android/i.test(ua)) document.documentElement.classList.add("qt-android");
 } catch (e) {}
 </script>
-<link rel="stylesheet" href="assets/scroll-scrub.css"/>
-<link rel="stylesheet" href="assets/lp-v2.css?v=4"/>
+<link rel="stylesheet" href="assets/lp-v2.css?v=5"/>
+<link rel="stylesheet" href="assets/lp-onboarding.css?v=1"/>
 <title>Quero Treinar — O app de treino e dieta com a sua marca</title>
 <meta name="description" content="O app de treino e dieta com a sua marca. Treinos, dietas, anamnese, evolução, chat e cobrança num só lugar. Para Personal Trainers e Nutricionistas. Comece o teste grátis."/>
 <meta name="keywords" content="app de treino,app de dieta,personal trainer,nutricionista,treino com vídeo,dieta TACO,anamnese,gamificação,white label,app com a sua marca,pagamentos,PIX,acompanhamento"/>
@@ -38,7 +38,7 @@ try {
 </head>
 <body>
 
-<a class="qt-skip" href="#hero-texto">Pular a animação</a>
+<a class="qt-skip" href="#problema">Pular a animação</a>
 
 <!-- Cabeçalho fixo: o botão de teste grátis fica sempre a um toque -->
 <header class="qt-top" id="topo">
@@ -60,41 +60,103 @@ try {
 
 <main>
 
-<!-- Herói: o vídeo da academia avança conforme a rolagem (motor em
-     assets/site.js). Depois dele, a proposta de valor sobe num degradê. -->
-<section class="scroll-scrub" id="inicio" style="--ss-accent:#a6be7c;--ss-bg:#07080a;--ss-ink:#ffffff;--ss-muted:#b3b3b3;--ss-scrim:#07080a">
-  <div class="scroll-scrub__stage">
-    <div aria-hidden="true" class="scroll-scrub__media">
-      <figure class="scroll-scrub__layer scroll-scrub__layer--scene" data-scroll-scrub-layer style="--ss-mobile-position:50% 50%;--ss-object-position:50% 50%"><picture class="scroll-scrub__picture"><source media="(hover: none) and (pointer: coarse), (max-width: 860px)" srcset="assets/world/hero-mobile-poster.jpg?v=2"/><img alt="" class="scroll-scrub__poster" decoding="async" fetchpriority="high" loading="eager" src="assets/world/hero-poster.jpg?v=2"/></picture></figure>
-    </div>
-    <div aria-hidden="true" class="scroll-scrub__scrim"></div>
-  </div>
-  <div class="scroll-scrub__story">
-    <div class="qt-hero-band" data-scroll-scrub-band>
-      <div class="qt-hero-trilho" aria-hidden="true"></div>
-      <div class="qt-hero-sheet" id="hero-texto">
-        <div class="qt-wrap qt-hero">
-          <div class="qt-hero__copy">
-            <p class="qt-eyebrow rv">Para Personal Trainers e Nutricionistas</p>
-            <h1 class="qt-hero__title rv">O app de treino e dieta <span class="f-hand">com a sua marca.</span></h1>
-            <p class="qt-hero__lead rv">Treino, dieta, evolução e cobrança num só lugar — num app com a sua cara.</p>
-            <div class="qt-actions rv">
-              <a class="qt-btn qt-btn--bone qt-btn--lg" href="https://querotreinar.com/contratar" target="_blank" rel="noopener noreferrer" data-cta="hero">Começar teste grátis <span aria-hidden="true">→</span></a>
-              <a class="qt-btn qt-btn--ghost qt-btn--lg" href="https://wa.me/5547997236322?text=Ol%C3%A1%21%20Tenho%20d%C3%BAvidas%20sobre%20o%20Quero%20Treinar%20e%20gostaria%20de%20saber%20mais." target="_blank" rel="noopener noreferrer" data-cta="hero-whatsapp"><svg class="qt-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5 5.3 16A8 8 0 1 1 8 18.7L4 19.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Tirar dúvidas no WhatsApp</a>
-            </div>
-            <ul class="qt-proof rv" aria-label="Destaques">
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7" /></svg>Teste grátis</li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7" /></svg>Seu logo, suas cores, seu nome</li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7" /></svg>PIX e cartão integrados</li>
-            </ul>
+<!-- Herói: onboarding animado pela rolagem (motor em assets/lp-onboarding.js).
+     O palco fica preso e a câmera passa do computador do profissional para o
+     celular e o relógio do aluno, e volta para o painel. Telas reais do app. -->
+<section class="ob" id="inicio" aria-labelledby="hero-titulo">
+  <div class="ob-stage">
+    <div class="ob-glow" aria-hidden="true"></div>
+    <div class="ob-grid">
+      <div class="ob-copy">
+        <div class="ob-txt ob-txt--hero" id="hero-texto">
+          <p class="qt-eyebrow">Para Personal Trainers e Nutricionistas</p>
+          <h1 class="qt-hero__title" id="hero-titulo">O app de treino e dieta <span class="f-hand">com a sua marca.</span></h1>
+          <p class="qt-hero__lead">Do seu computador ao pulso do aluno: treino, dieta, evolução e cobrança num só lugar.</p>
+          <div class="qt-actions">
+            <a class="qt-btn qt-btn--bone qt-btn--lg" href="https://querotreinar.com/contratar" target="_blank" rel="noopener noreferrer" data-cta="hero">Começar teste grátis <span aria-hidden="true">→</span></a>
+            <a class="qt-btn qt-btn--ghost qt-btn--lg ob-wa" href="https://wa.me/5547997236322?text=Ol%C3%A1%21%20Tenho%20d%C3%BAvidas%20sobre%20o%20Quero%20Treinar%20e%20gostaria%20de%20saber%20mais." target="_blank" rel="noopener noreferrer" data-cta="hero-whatsapp" aria-label="Tirar dúvidas no WhatsApp"><svg class="qt-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5 5.3 16A8 8 0 1 1 8 18.7L4 19.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="ob-wa__t">Tirar dúvidas no WhatsApp</span></a>
           </div>
-          <div class="qt-hero__visual rv" aria-hidden="true">
-            <figure class="qt-browser qt-hero__nb"><div class="qt-browser__bar"><i></i><i></i><i></i><span>querotreinar.com</span></div><img src="images/app/p-inicio.webp" alt="" width="1600" height="1000" decoding="async"/></figure>
-            <figure class="qt-phone qt-hero__ph"><img src="images/app/a-painel.webp" alt="" width="600" height="1298" decoding="async"/></figure>
+          <ul class="qt-proof" aria-label="Destaques">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7" /></svg>Teste grátis</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7" /></svg>Seu logo, suas cores, seu nome</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7" /></svg>PIX e cartão integrados</li>
+          </ul>
+        </div>
+        <div class="ob-txt" data-ob="1">
+          <p class="ob-kick"><b>1</b>No seu computador</p>
+          <h2 class="ob-h">Você monta o treino. <span class="f-hand">Em minutos.</span></h2>
+          <p class="ob-p">Biblioteca com vídeos por grupo muscular, IA ou importação de PDF. A dieta sai com a tabela TACO.</p>
+        </div>
+        <div class="ob-txt" data-ob="2">
+          <p class="ob-kick"><b>2</b>No celular do aluno</p>
+          <h2 class="ob-h">Chega no app <span class="f-hand">com a sua marca.</span></h2>
+          <p class="ob-p">O aluno abre o treino do dia e segue série por série, com a carga da última vez.</p>
+        </div>
+        <div class="ob-txt" data-ob="3">
+          <p class="ob-kick"><b>3</b>No relógio</p>
+          <h2 class="ob-h">O treino <span class="f-hand">no pulso.</span></h2>
+          <p class="ob-p">Carga, repetições e descanso no Apple Watch, Android e Xiaomi. Vibra quando o descanso acaba.</p>
+        </div>
+        <div class="ob-txt" data-ob="4">
+          <p class="ob-kick"><b>4</b>De volta pra você</p>
+          <h2 class="ob-h">Tudo volta <span class="f-hand">pro seu painel.</span></h2>
+          <p class="ob-p">Treino feito, progresso e cobrança de cada aluno, sem pedir print no WhatsApp.</p>
+          <div class="qt-actions">
+            <a class="qt-btn qt-btn--bone qt-btn--lg" href="https://querotreinar.com/contratar" target="_blank" rel="noopener noreferrer" data-cta="hero-fim">Começar teste grátis <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
+      <div class="ob-view" aria-hidden="true">
+        <div class="ob-rig">
+          <div class="ob-floor"></div>
+          <div class="ob-dev ob-dev--mac"><div class="ob-pop">
+            <div class="dv-mac">
+              <div class="dv-mac__lid"><div class="dv-mac__scr ob-scr">
+                <img src="images/app/p-inicio.webp?v=2" alt="" width="1600" height="1000" decoding="async" fetchpriority="high"/>
+                <img src="images/app/p-montador.webp?v=2" alt="" width="1600" height="1000" decoding="async"/>
+                <img src="images/app/p-aluno.webp?v=2" alt="" width="1600" height="1000" decoding="async"/>
+                <div class="ob-toast"><span class="ob-toast__ico"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span><div><b>Marina concluiu o treino</b><span>Treino B — Superiores · pelo Apple Watch</span></div><small>agora</small></div>
+              </div></div>
+              <div class="dv-mac__base"></div>
+            </div>
+          </div></div>
+          <div class="ob-dev ob-dev--phone"><div class="ob-pop">
+            <div class="dv-phone"><div class="dv-phone__scr ob-scr">
+              <img src="images/app/a-painel.webp?v=2" alt="" width="600" height="1298" decoding="async" fetchpriority="high"/>
+              <img src="images/app/a-treino-do-dia.webp?v=2" alt="" width="600" height="1298" decoding="async"/>
+              <img src="images/app/a-execucao.webp?v=2" alt="" width="600" height="1298" decoding="async"/>
+              <img src="images/app/a-progresso.webp?v=2" alt="" width="600" height="1298" decoding="async"/>
+              <div class="ob-banner"><span class="ob-banner__ico">A</span><div><b>Andrade Performance</b><span>Treino novo: Treino A — Inferiores</span></div><small>agora</small></div>
+              <i class="ob-tap" style="left:62%;top:79%"></i>
+              <i class="ob-tap" style="left:50%;top:66%"></i>
+            </div></div>
+          </div></div>
+          <div class="ob-dev ob-dev--watch"><div class="ob-pop">
+            <div class="dv-watch">
+              <i class="dv-watch__band dv-watch__band--t"></i><i class="dv-watch__band dv-watch__band--b"></i>
+              <div class="dv-watch__case"><div class="dv-watch__scr ob-scr">
+                <img src="images/app/w-apple-inicio.webp" alt="" width="474" height="579" decoding="async"/>
+                <img src="images/app/w-apple-serie.webp" alt="" width="474" height="579" decoding="async"/>
+                <img src="images/app/w-apple-descanso.webp" alt="" width="474" height="579" decoding="async"/>
+                <img src="images/app/w-apple-inicio.webp" alt="" width="474" height="579" decoding="async"/>
+              </div></div>
+              <i class="dv-watch__crown"></i><i class="dv-watch__btn"></i>
+            </div>
+          </div></div>
+          <svg class="ob-sync" viewBox="0 0 1000 640">
+            <path d="M176 360 C 250 360, 262 300, 330 292"/>
+            <path d="M752 330 C 700 330, 690 268, 640 250"/>
+            <circle r="5"/><circle r="5"/>
+          </svg>
+        </div>
+      </div>
     </div>
+    <ol class="ob-steps" aria-label="Capítulos da apresentação">
+      <li><button type="button"><i></i>Painel</button></li>
+      <li><button type="button"><i></i>Celular</button></li>
+      <li><button type="button"><i></i>Relógio</button></li>
+      <li><button type="button"><i></i>Juntos</button></li>
+    </ol>
   </div>
 </section>
 
@@ -225,36 +287,56 @@ try {
     <p class="qt-lead rv">Apple Watch, relógios Android e Xiaomi. O aluno segue a ficha sem pegar o celular — e tudo volta pro seu painel.</p>
     <div class="qt-watch-grid">
       <div class="qt-watches rv" aria-hidden="true">
-        <figure class="qt-watch qt-watch--apple">
-          <div class="qt-watch__scr">
-            <span class="qt-watch__brand">A</span>
-            <small>Agachamento livre</small>
-            <b>Série 2 de 4</b>
-            <span class="qt-watch__kg">45 kg × 10</span>
-            <span class="qt-watch__btn">Feita ✓</span>
-          </div>
-          <figcaption>Apple Watch</figcaption>
-        </figure>
-        <figure class="qt-watch qt-watch--round">
-          <div class="qt-watch__scr">
-            <span class="qt-watch__ring"></span>
-            <small>Descanso</small>
-            <b class="qt-watch__time">0:42</b>
-            <small>Próx.: Leg Press</small>
+        <figure class="qt-watch">
+          <div class="dv-watch dv-watch--round">
+            <i class="dv-watch__band dv-watch__band--t"></i><i class="dv-watch__band dv-watch__band--b"></i>
+            <div class="dv-watch__case"><div class="dv-watch__scr dv-cycle">
+              <img class="is-on" src="images/app/w-android-inicio.webp" alt="" width="480" height="480" loading="lazy" decoding="async"/>
+              <img src="images/app/w-android-serie.webp" alt="" width="480" height="480" loading="lazy" decoding="async"/>
+              <img src="images/app/w-android-descanso.webp" alt="" width="480" height="480" loading="lazy" decoding="async"/>
+              <img src="images/app/w-android-exercicios.webp" alt="" width="480" height="480" loading="lazy" decoding="async"/>
+              <img src="images/app/w-android-cardio.webp" alt="" width="480" height="480" loading="lazy" decoding="async"/>
+            </div></div>
+            <i class="dv-watch__crown"></i><i class="dv-watch__btn"></i>
           </div>
           <figcaption>Android</figcaption>
         </figure>
-        <figure class="qt-watch qt-watch--band">
-          <div class="qt-watch__scr">
-            <span class="qt-watch__brand">A</span>
-            <small>Hoje</small>
-            <b>Treino A</b>
-            <small>5 exercícios</small>
-            <span class="qt-watch__btn">Começar</span>
+        <figure class="qt-watch">
+          <div class="dv-watch">
+            <i class="dv-watch__band dv-watch__band--t"></i><i class="dv-watch__band dv-watch__band--b"></i>
+            <div class="dv-watch__case"><div class="dv-watch__scr dv-cycle">
+              <img class="is-on" src="images/app/w-apple-inicio.webp" alt="" width="474" height="579" loading="lazy" decoding="async"/>
+              <img src="images/app/w-apple-serie.webp" alt="" width="474" height="579" loading="lazy" decoding="async"/>
+              <img src="images/app/w-apple-descanso.webp" alt="" width="474" height="579" loading="lazy" decoding="async"/>
+              <img src="images/app/w-apple-exercicios.webp" alt="" width="474" height="579" loading="lazy" decoding="async"/>
+              <img src="images/app/w-apple-cardio.webp" alt="" width="474" height="579" loading="lazy" decoding="async"/>
+            </div></div>
+            <i class="dv-watch__crown"></i><i class="dv-watch__btn"></i>
+          </div>
+          <figcaption>Apple Watch</figcaption>
+        </figure>
+        <figure class="qt-watch">
+          <div class="dv-watch dv-watch--round dv-watch--xiaomi">
+            <i class="dv-watch__band dv-watch__band--t"></i><i class="dv-watch__band dv-watch__band--b"></i>
+            <div class="dv-watch__case"><div class="dv-watch__scr dv-cycle">
+              <img class="is-on" src="images/app/w-xiaomi-inicio.webp" alt="" width="480" height="480" loading="lazy" decoding="async"/>
+              <img src="images/app/w-xiaomi-serie.webp" alt="" width="480" height="480" loading="lazy" decoding="async"/>
+              <img src="images/app/w-xiaomi-descanso.webp" alt="" width="480" height="480" loading="lazy" decoding="async"/>
+              <img src="images/app/w-xiaomi-exercicios.webp" alt="" width="480" height="480" loading="lazy" decoding="async"/>
+              <img src="images/app/w-xiaomi-cardio.webp" alt="" width="480" height="480" loading="lazy" decoding="async"/>
+            </div></div>
+            <i class="dv-watch__crown"></i><i class="dv-watch__btn"></i>
           </div>
           <figcaption>Xiaomi</figcaption>
         </figure>
       </div>
+      <ul class="qt-watch-telas rv" aria-label="Telas do app no relógio">
+        <li>Início</li>
+        <li>Série</li>
+        <li>Descanso</li>
+        <li>Exercícios</li>
+        <li>Cardio</li>
+      </ul>
       <article class="qt-watch-card rv">
         <p class="qt-quem__kicker">Para você</p>
         <ul class="qt-check">
@@ -413,13 +495,7 @@ try {
   <img src="" alt=""/>
 </div>
 
-<script>
-/* Cena do vídeo de entrada: termina quando o bloco do texto começa a entrar. */
-window.QT_SCENES = [
-  { clip: "assets/world/hero.mp4?v=2", mobileClip: "assets/world/hero-mobile.mp4?v=2", linger: 0, endAt: "#hero-texto" },
-];
-</script>
-<script src="assets/site.js?v=10"></script>
-<script src="assets/lp-v2.js?v=3" defer></script>
+<script src="assets/lp-onboarding.js?v=1" defer></script>
+<script src="assets/lp-v2.js?v=4" defer></script>
 </body>
 </html>
