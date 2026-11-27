@@ -746,3 +746,75 @@ p .f-hand { font-size: 1.3em; transform: rotate(-1.5deg); }
   .qt-rec h3 { font-size: 15px; }
   .qt-rec p { font-size: 13.5px; }
 }
+
+/* 06 · No relógio */
+.qt-sec--watch {
+  background:
+    radial-gradient(50% 60% at 50% 55%, rgba(166, 190, 124, 0.16), transparent 70%),
+    var(--ink);
+}
+.qt-watch-grid {
+  display: grid; grid-template-columns: 1fr 1.5fr 1fr; grid-template-areas: "pro watches aluno";
+  gap: clamp(20px, 3vw, 36px); align-items: center; margin-top: clamp(40px, 6vw, 64px);
+}
+.qt-watches { grid-area: watches; display: flex; justify-content: center; align-items: flex-end; gap: clamp(14px, 2vw, 26px); }
+.qt-watch-card:nth-of-type(1) { grid-area: pro; }
+.qt-watch-card:nth-of-type(2) { grid-area: aluno; }
+.qt-watch-card {
+  padding: clamp(22px, 2.6vw, 30px); border-radius: var(--radius);
+  border: 1px solid var(--line); background: rgba(13, 15, 11, 0.8);
+}
+.qt-watch-card .qt-check { margin-top: 16px; color: #d6d3ca; font-size: 16px; }
+.qt-watch { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.qt-watch figcaption { color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.qt-watch__scr {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  width: 150px; height: 182px; padding: 18px 12px; border-radius: 40px;
+  background: radial-gradient(120% 90% at 50% 0%, #17210f, #050605 70%);
+  border: 9px solid #1d1f1b; outline: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 30px 50px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  text-align: center; color: #eef3e4;
+}
+.qt-watch__scr::after { /* coroa */
+  content: ""; position: absolute; right: -15px; top: 42px; width: 6px; height: 26px; border-radius: 3px; background: #2a2d26;
+}
+.qt-watch__scr small { font-size: 11px; color: #9fb08a; line-height: 1.2; }
+.qt-watch__scr b { font-size: 19px; font-weight: 700; line-height: 1.1; }
+.qt-watch__kg { font-size: 14px; color: #c8d8ad; }
+.qt-watch__btn {
+  margin-top: 8px; padding: 6px 14px; border-radius: 999px;
+  background: #22c55e; color: #04210f; font-size: 12px; font-weight: 700;
+}
+.qt-watch__brand {
+  margin-bottom: 4px;
+  width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center;
+  background: #22c55e; color: #04210f; font-size: 12px; font-weight: 800;
+}
+.qt-watch--apple .qt-watch__scr { transform: translateY(-8px); }
+.qt-watch--round .qt-watch__scr { width: 172px; height: 172px; border-radius: 50%; }
+.qt-watch--round .qt-watch__scr::after { top: 60px; }
+.qt-watch__ring {
+  position: absolute; inset: 6px; border-radius: 50%;
+  background: conic-gradient(#22c55e 0 62%, rgba(255, 255, 255, 0.08) 62% 100%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
+}
+.qt-watch__time { font-size: 30px !important; letter-spacing: 0.02em; }
+.qt-watch--band .qt-watch__scr { width: 118px; height: 182px; border-radius: 30px; }
+@media (max-width: 1060px) {
+  .qt-watch-grid { grid-template-columns: 1fr 1fr; grid-template-areas: "watches watches" "pro aluno"; }
+}
+@media (max-width: 640px) {
+  .qt-watch-grid { grid-template-columns: 1fr; grid-template-areas: "watches" "pro" "aluno"; }
+  .qt-watches { gap: 10px; }
+  .qt-watch__scr { width: 104px; height: 128px; border-width: 6px; border-radius: 28px; padding: 12px 6px; }
+  .qt-watch--round .qt-watch__scr { width: 116px; height: 116px; }
+  .qt-watch--band .qt-watch__scr { width: 84px; height: 128px; border-radius: 22px; }
+  .qt-watch__scr b { font-size: 14px; }
+  .qt-watch__time { font-size: 21px !important; }
+  .qt-watch__scr small, .qt-watch__kg { font-size: 9.5px; }
+  .qt-watch__btn { font-size: 9.5px; padding: 4px 9px; margin-top: 4px; }
+  .qt-watch__brand { width: 16px; height: 16px; font-size: 9px; margin-bottom: 2px; border-radius: 4px; }
+  .qt-watch__scr::after { right: -10px; width: 4px; height: 18px; }
+  .qt-watch figcaption { font-size: 11px; }
+}
