@@ -60,38 +60,41 @@
     targets.forEach(function (el) { if (el) navIo.observe(el); });
   }
 
-  /* ---------- 3: abas ---------- */
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.qt-tabs [role="tab"]'));
-  function selectTab(tab, focus) {
-    tabs.forEach(function (t) {
-      var on = t === tab;
-      var panel = document.getElementById(t.getAttribute("aria-controls"));
-      t.setAttribute("aria-selected", on ? "true" : "false");
-      t.tabIndex = on ? 0 : -1;
-      if (!panel) return;
-      if (on) {
-        panel.hidden = false;
-        panel.classList.remove("is-entering");
-        void panel.offsetWidth;
-        panel.classList.add("is-entering");
-      } else {
-        panel.hidden = true;
-        var v = panel.querySelector("video");
-        if (v && !v.paused) v.pause();
-      }
-    });
-    if (focus) tab.focus();
-    tab.scrollIntoView({ block: "nearest", inline: "nearest" });
-  }
-  tabs.forEach(function (t, i) {
-    t.addEventListener("click", function () { selectTab(t, false); });
-    t.addEventListener("keydown", function (e) {
-      var n = null;
-      if (e.key === "ArrowRight") n = tabs[(i + 1) % tabs.length];
-      else if (e.key === "ArrowLeft") n = tabs[(i - 1 + tabs.length) % tabs.length];
-      else if (e.key === "Home") n = tabs[0];
-      else if (e.key === "End") n = tabs[tabs.length - 1];
-      if (n) { e.preventDefault(); selectTab(n, true); }
+  /* ---------- 3: abas (cada lista de abas cuida só dos seus painéis) ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('[role="tablist"]'), function (list) {
+    var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+    var vertical = list.getAttribute("aria-orientation") === "vertical";
+    function select(tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        var panel = document.getElementById(t.getAttribute("aria-controls"));
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.tabIndex = on ? 0 : -1;
+        if (!panel) return;
+        if (on) {
+          panel.hidden = false;
+          panel.classList.remove("is-entering");
+          void panel.offsetWidth;
+          panel.classList.add("is-entering");
+        } else {
+          panel.hidden = true;
+          var v = panel.querySelector("video");
+          if (v && !v.paused) v.pause();
+        }
+      });
+      if (focus) tab.focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { select(t, false); });
+      t.addEventListener("keydown", function (e) {
+        var next = vertical ? "ArrowDown" : "ArrowRight", prev = vertical ? "ArrowUp" : "ArrowLeft";
+        var n = null;
+        if (e.key === next) n = tabs[(i + 1) % tabs.length];
+        else if (e.key === prev) n = tabs[(i - 1 + tabs.length) % tabs.length];
+        else if (e.key === "Home") n = tabs[0];
+        else if (e.key === "End") n = tabs[tabs.length - 1];
+        if (n) { e.preventDefault(); select(n, true); }
+      });
     });
   });
 

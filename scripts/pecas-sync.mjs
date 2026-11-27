@@ -1,0 +1,110 @@
+#!/usr/bin/env node
+/* Baixa telas e figurinhas reais do app Quero Treinar (conta de demonstração)
+   pela API de peças e salva em public/images/app/ como webp leve.
+
+   Uso:
+     QT_PECAS_CHAVE=qtp_... node scripts/pecas-sync.mjs
+
+   A chave é só de leitura e NUNCA vai para o navegador nem para o git: este
+   script roda na sua máquina, e a página usa apenas os arquivos gerados.
+   Rode de novo sempre que as telas do app mudarem e faça commit das imagens. */
+
+import { mkdir, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import sharp from "sharp";
+
+const API = "https://querotreinar.com/api/pecas";
+const CHAVE = process.env.QT_PECAS_CHAVE;
+if (!CHAVE) {
+  console.error("Defina QT_PECAS_CHAVE com a chave de leitura das peças.");
+  process.exit(1);
+}
+
+const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const destino = path.join(raiz, "public/images/app");
+
+/* Telas inteiras. largura = largura final do webp. */
+const TELAS = [
+  // Painel do profissional (computador, 2880x1800)
+  { ref: "personal-painel@computador", nome: "p-inicio", largura: 1600 },
+  { ref: "personal-alunos@computador", nome: "p-alunos", largura: 1600 },
+  { ref: "personal-aluno@computador", nome: "p-aluno", largura: 1600 },
+  { ref: "personal-montador@computador", nome: "p-montador", largura: 1600 },
+  { ref: "personal-treinos@computador", nome: "p-treinos", largura: 1600 },
+  { ref: "personal-financeiro@computador", nome: "p-financeiro", largura: 1600 },
+  { ref: "personal-marca@computador", nome: "p-marca", largura: 1600 },
+  { ref: "personal-agenda@computador", nome: "p-agenda", largura: 1600 },
+  { ref: "personal-ajuda@computador", nome: "p-ajuda", largura: 1600 },
+  // App do aluno (celular, 1170x2532)
+  { ref: "aluno-painel@celular", nome: "a-painel", largura: 600 },
+  { ref: "aluno-treino-do-dia@celular", nome: "a-treino-do-dia", largura: 600 },
+  { ref: "aluno-execucao@celular", nome: "a-execucao", largura: 600 },
+  { ref: "aluno-progresso@celular", nome: "a-progresso", largura: 600 },
+  { ref: "aluno-evolucao@celular", nome: "a-evolucao", largura: 600 },
+  { ref: "aluno-desafio@celular", nome: "a-desafio", largura: 600 },
+  { ref: "aluno-correcao@celular", nome: "a-correcao", largura: 600 },
+  { ref: "aluno-cardio@celular", nome: "a-cardio", largura: 600 },
+  { ref: "aluno-post-treino@celular", nome: "a-post-treino", largura: 600 },
+  { ref: "aluno-cobrancas@celular", nome: "a-cobrancas", largura: 600 },
+  { ref: "aluno-ajuda@celular", nome: "a-ajuda", largura: 600 },
+];
+
+/* Figurinhas 3D (fundo transparente), pelo nome da peça na página. */
+const FIGURINHAS = {
+  "aluno-painel@celular": {
+    "Selo Treinos do Dia": "f-treinos-do-dia",
+    "Selo Correção": "f-correcao",
+    "Selo Post de Treino": "f-post-de-treino",
+    "Selo Desafios": "f-desafios",
+    "Selo Cobranças": "f-cobrancas",
+    "Selo Biblioteca": "f-biblioteca",
+    "Selo Suporte": "f-suporte",
+    "Selo Profissionais": "f-profissionais",
+    "Figurinha de agendar Aula": "f-agenda",
+  },
+  "aluno-ajuda@celular": { "Figurinha ilustrativa de ajuda": "f-ajuda" },
+};
+
+const pedir = async (url, comChave = true) => {
+  const r = await fetch(url, { headers: comChave ? { "x-chave-pecas": CHAVE } : {} });
+  if (!r.ok) throw new Error(`${r.status} em ${url.replace(CHAVE, "***")}`);
+  return r;
+};
+const json = async (url) => (await pedir(url)).json();
+const bytes = async (url) => Buffer.from(await (await pedir(url, false)).arrayBuffer());
+
+await mkdir(destino, { recursive: true });
+const { paginas } = await json(`${API}/paginas`);
+const porRef = Object.fromEntries(paginas.map((p) => [p.ref, p]));
+const manifesto = { geradoEm: new Date().toISOString(), telas: {}, figurinhas: {} };
+
+for (const t of TELAS) {
+  const p = porRef[t.ref];
+  if (!p) { console.warn(`! página não encontrada: ${t.ref}`); continue; }
+  const arq = `${t.nome}.webp`;
+  const info = await sharp(await bytes(p.foto))
+    .resize({ width: t.largura, withoutEnlargement: true })
+    .webp({ quality: 80 })
+    .toFile(path.join(destino, arq));
+  manifesto.telas[t.nome] = { ref: t.ref, titulo: p.titulo, atualizadaEm: p.atualizadaEm, arquivo: arq, largura: info.width, altura: info.height };
+  console.log(`tela  ${arq.padEnd(22)} ${info.width}x${info.height} ${(info.size / 1024).toFixed(0)}k`);
+}
+
+for (const [ref, nomes] of Object.entries(FIGURINHAS)) {
+  const { pecas } = await json(`${API}/paginas/${encodeURIComponent(ref)}?tipos=figurinha`);
+  for (const [nomePeca, nome] of Object.entries(nomes)) {
+    const peca = pecas.find((x) => (x.nome || "").trim() === nomePeca);
+    if (!peca) { console.warn(`! figurinha não encontrada: ${nomePeca} (${ref})`); continue; }
+    const arq = `${nome}.webp`;
+    const info = await sharp(await bytes(peca.png))
+      .resize({ width: 240, withoutEnlargement: true })
+      .webp({ quality: 85, alphaQuality: 90 })
+      .toFile(path.join(destino, arq));
+    manifesto.figurinhas[nome] = { ref, peca: nomePeca, arquivo: arq };
+    console.log(`fig   ${arq.padEnd(22)} ${info.width}x${info.height} ${(info.size / 1024).toFixed(0)}k`);
+  }
+}
+
+await writeFile(path.join(destino, "manifesto.json"), JSON.stringify(manifesto, null, 2) + "\n");
+console.log(`\nOK — ${Object.keys(manifesto.telas).length} telas e ${Object.keys(manifesto.figurinhas).length} figurinhas em public/images/app/`);

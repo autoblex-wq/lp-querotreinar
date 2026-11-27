@@ -1,0 +1,217 @@
+{
+  "geradoEm": "2026-11-27T22:08:29.499Z",
+  "telas": {
+    "p-inicio": {
+      "ref": "personal-painel@computador",
+      "titulo": "Início do personal. No celular",
+      "atualizadaEm": "2026-11-27T20:34:25.912Z",
+      "arquivo": "p-inicio.webp",
+      "largura": 1600,
+      "altura": 1000
+    },
+    "p-alunos": {
+      "ref": "personal-alunos@computador",
+      "titulo": "Carteira de alunos",
+      "atualizadaEm": "2026-11-27T20:33:11.474Z",
+      "arquivo": "p-alunos.webp",
+      "largura": 1600,
+      "altura": 1000
+    },
+    "p-aluno": {
+      "ref": "personal-aluno@computador",
+      "titulo": "Painel do aluno visto pelo personal",
+      "atualizadaEm": "2026-11-22T06:58:17.721Z",
+      "arquivo": "p-aluno.webp",
+      "largura": 1600,
+      "altura": 1000
+    },
+    "p-montador": {
+      "ref": "personal-montador@computador",
+      "titulo": "Montador de treino",
+      "atualizadaEm": "2026-11-22T14:20:42.698Z",
+      "arquivo": "p-montador.webp",
+      "largura": 1600,
+      "altura": 1000
+    },
+    "p-treinos": {
+      "ref": "personal-treinos@computador",
+      "titulo": "Gerenciar Treinos",
+      "atualizadaEm": "2026-11-22T07:38:44.382Z",
+      "arquivo": "p-treinos.webp",
+      "largura": 1600,
+      "altura": 1000
+    },
+    "p-financeiro": {
+      "ref": "personal-financeiro@computador",
+      "titulo": "Financeiro do personal",
+      "atualizadaEm": "2026-11-22T07:04:21.408Z",
+      "arquivo": "p-financeiro.webp",
+      "largura": 1600,
+      "altura": 1000
+    },
+    "p-marca": {
+      "ref": "personal-marca@computador",
+      "titulo": "Configurações de Marca",
+      "atualizadaEm": "2026-11-22T07:06:26.385Z",
+      "arquivo": "p-marca.webp",
+      "largura": 1600,
+      "altura": 1000
+    },
+    "p-agenda": {
+      "ref": "personal-agenda@computador",
+      "titulo": "Agenda de aulas do personal",
+      "atualizadaEm": "2026-11-25T17:46:10.707Z",
+      "arquivo": "p-agenda.webp",
+      "largura": 1600,
+      "altura": 1000
+    },
+    "p-ajuda": {
+      "ref": "personal-ajuda@computador",
+      "titulo": "Central de Ajuda do personal",
+      "atualizadaEm": "2026-11-22T06:56:21.926Z",
+      "arquivo": "p-ajuda.webp",
+      "largura": 1600,
+      "altura": 1000
+    },
+    "a-painel": {
+      "ref": "aluno-painel@celular",
+      "titulo": "Painel inicial do aluno",
+      "atualizadaEm": "2026-11-27T20:31:58.059Z",
+      "arquivo": "a-painel.webp",
+      "largura": 600,
+      "altura": 1298
+    },
+    "a-treino-do-dia": {
+      "ref": "aluno-treino-do-dia@celular",
+      "titulo": "Treino do dia",
+      "atualizadaEm": "2026-11-22T06:52:45.894Z",
+      "arquivo": "a-treino-do-dia.webp",
+      "largura": 600,
+      "altura": 1298
+    },
+    "a-execucao": {
+      "ref": "aluno-execucao@celular",
+      "titulo": "Execução do treino (player)",
+      "atualizadaEm": "2026-11-27T20:29:52.524Z",
+      "arquivo": "a-execucao.webp",
+      "largura": 600,
+      "altura": 1298
+    },
+    "a-progresso": {
+      "ref": "aluno-progresso@celular",
+      "titulo": "Progresso do aluno",
+      "atualizadaEm": "2026-11-25T18:39:44.351Z",
+      "arquivo": "a-progresso.webp",
+      "largura": 600,
+      "altura": 1298
+    },
+    "a-evolucao": {
+      "ref": "aluno-evolucao@celular",
+      "titulo": "Evolução Corporal",
+      "atualizadaEm": "2026-11-22T06:41:32.034Z",
+      "arquivo": "a-evolucao.webp",
+      "largura": 600,
+      "altura": 1298
+    },
+    "a-desafio": {
+      "ref": "aluno-desafio@celular",
+      "titulo": "Detalhes do Desafio",
+      "atualizadaEm": "2026-11-22T06:38:57.388Z",
+      "arquivo": "a-desafio.webp",
+      "largura": 600,
+      "altura": 1298
+    },
+    "a-correcao": {
+      "ref": "aluno-correcao@celular",
+      "titulo": "Correção de Movimento",
+      "atualizadaEm": "2026-11-22T06:37:51.305Z",
+      "arquivo": "a-correcao.webp",
+      "largura": 600,
+      "altura": 1298
+    },
+    "a-cardio": {
+      "ref": "aluno-cardio@celular",
+      "titulo": "Cardio ao vivo",
+      "atualizadaEm": "2026-11-25T18:39:08.625Z",
+      "arquivo": "a-cardio.webp",
+      "largura": 600,
+      "altura": 1298
+    },
+    "a-post-treino": {
+      "ref": "aluno-post-treino@celular",
+      "titulo": "Post de treino",
+      "atualizadaEm": "2026-11-22T06:46:39.096Z",
+      "arquivo": "a-post-treino.webp",
+      "largura": 600,
+      "altura": 1298
+    },
+    "a-cobrancas": {
+      "ref": "aluno-cobrancas@celular",
+      "titulo": "Cobranças do aluno",
+      "atualizadaEm": "2026-11-22T06:36:59.562Z",
+      "arquivo": "a-cobrancas.webp",
+      "largura": 600,
+      "altura": 1298
+    },
+    "a-ajuda": {
+      "ref": "aluno-ajuda@celular",
+      "titulo": "\"Ajuda & instruções\" do aluno",
+      "atualizadaEm": "2026-11-22T06:34:28.293Z",
+      "arquivo": "a-ajuda.webp",
+      "largura": 600,
+      "altura": 1298
+    }
+  },
+  "figurinhas": {
+    "f-treinos-do-dia": {
+      "ref": "aluno-painel@celular",
+      "peca": "Selo Treinos do Dia",
+      "arquivo": "f-treinos-do-dia.webp"
+    },
+    "f-correcao": {
+      "ref": "aluno-painel@celular",
+      "peca": "Selo Correção",
+      "arquivo": "f-correcao.webp"
+    },
+    "f-post-de-treino": {
+      "ref": "aluno-painel@celular",
+      "peca": "Selo Post de Treino",
+      "arquivo": "f-post-de-treino.webp"
+    },
+    "f-desafios": {
+      "ref": "aluno-painel@celular",
+      "peca": "Selo Desafios",
+      "arquivo": "f-desafios.webp"
+    },
+    "f-cobrancas": {
+      "ref": "aluno-painel@celular",
+      "peca": "Selo Cobranças",
+      "arquivo": "f-cobrancas.webp"
+    },
+    "f-biblioteca": {
+      "ref": "aluno-painel@celular",
+      "peca": "Selo Biblioteca",
+      "arquivo": "f-biblioteca.webp"
+    },
+    "f-suporte": {
+      "ref": "aluno-painel@celular",
+      "peca": "Selo Suporte",
+      "arquivo": "f-suporte.webp"
+    },
+    "f-profissionais": {
+      "ref": "aluno-painel@celular",
+      "peca": "Selo Profissionais",
+      "arquivo": "f-profissionais.webp"
+    },
+    "f-agenda": {
+      "ref": "aluno-painel@celular",
+      "peca": "Figurinha de agendar Aula",
+      "arquivo": "f-agenda.webp"
+    },
+    "f-ajuda": {
+      "ref": "aluno-ajuda@celular",
+      "peca": "Figurinha ilustrativa de ajuda",
+      "arquivo": "f-ajuda.webp"
+    }
+  }
+}
