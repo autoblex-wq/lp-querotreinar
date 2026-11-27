@@ -2,17 +2,17 @@
 <html lang="pt-BR" style="color-scheme:dark">
 <head>
 <meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <link rel="preload" href="images/logo-quero-treinar.webp" as="image"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat:wght@600;700&family=Outfit:wght@400;600&display=swap"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat:wght@600;700&family=Outfit:wght@400;500;600;700&display=swap"/>
 <script>
-/* Liga o modo de revelação antes da primeira pintura (evita piscar). O
-   reveal.js remove esta classe se a biblioteca não carregar. */
+/* Revelação por rolagem: só esconde o conteúdo se o JS e o movimento
+   estiverem disponíveis (sem JS, tudo aparece normalmente). */
 try {
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    document.documentElement.classList.add("qt-anim");
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("qt-rv");
   }
 } catch (e) {}
 /* Celular: mostra só o botão da loja do próprio aparelho. */
@@ -24,330 +24,431 @@ try {
 } catch (e) {}
 </script>
 <link rel="stylesheet" href="assets/scroll-scrub.css"/>
-<link rel="stylesheet" href="assets/lp.css?v=37"/>
-<title>Quero Treinar — Saúde manda em tudo</title>
-<meta name="description" content="O app de treino e dieta com a sua marca. Do primeiro treino ao pagamento. Para Personal Trainers e Nutricionistas."/>
+<link rel="stylesheet" href="assets/lp-v2.css?v=1"/>
+<title>Quero Treinar — O app de treino e dieta com a sua marca</title>
+<meta name="description" content="O app de treino e dieta com a sua marca. Treinos, dietas, anamnese, evolução, chat e cobrança num só lugar. Para Personal Trainers e Nutricionistas. Comece o teste grátis."/>
 <meta name="keywords" content="app de treino,app de dieta,personal trainer,nutricionista,treino com vídeo,dieta TACO,anamnese,gamificação,white label,app com a sua marca,pagamentos,PIX,acompanhamento"/>
-<meta property="og:title" content="Quero Treinar — Saúde manda em tudo"/>
-<meta property="og:description" content="O app de treino e dieta com a sua marca. Para Personal Trainers e Nutricionistas."/>
+<meta property="og:title" content="Quero Treinar — O app de treino e dieta com a sua marca"/>
+<meta property="og:description" content="Treinos, dietas, anamnese, evolução, chat e cobrança num só lugar, num app com a sua cara. Para Personal Trainers e Nutricionistas."/>
 <meta property="og:site_name" content="Quero Treinar"/>
 <meta property="og:locale" content="pt_BR"/>
 <meta property="og:type" content="website"/>
-<meta name="theme-color" content="#05050b"/>
+<meta name="theme-color" content="#07080a"/>
 <link rel="icon" href="favicon-32.png"/>
 </head>
 <body>
+
+<a class="qt-skip" href="#hero-texto">Pular a animação</a>
+
+<!-- Cabeçalho fixo: o botão de teste grátis fica sempre a um toque -->
+<header class="qt-top" id="topo">
+  <div class="qt-top__in">
+    <a class="qt-top__logo" href="#inicio" aria-label="Quero Treinar — início"><img src="images/logo-quero-treinar.webp" alt="Quero Treinar" width="1000" height="563"/></a>
+    <nav class="qt-top__nav" aria-label="Seções">
+      <a href="#para-quem">Para quem</a>
+      <a href="#funcionando">Veja funcionando</a>
+      <a href="#marca">Sua marca</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <div class="qt-top__acts">
+      <a class="qt-top__aluno" href="aluno.html">Sou aluno</a>
+      <a class="qt-btn qt-btn--bone qt-btn--sm" href="https://querotreinar.com/contratar" target="_blank" rel="noopener noreferrer" data-cta="header">Teste grátis</a>
+    </div>
+  </div>
+</header>
+
 <main>
 
 <!-- Herói: o vídeo da academia avança conforme a rolagem (motor em
-     assets/site.js). O conteúdo seguinte vem depois, em fundo próprio. -->
-<section class="scroll-scrub" style="--ss-accent:#a6be7c;--ss-bg:#05050b;--ss-ink:#ffffff;--ss-muted:#b3b3b3;--ss-scrim:#05050b">
+     assets/site.js). Depois dele, a proposta de valor sobe num degradê. -->
+<section class="scroll-scrub" id="inicio" style="--ss-accent:#a6be7c;--ss-bg:#07080a;--ss-ink:#ffffff;--ss-muted:#b3b3b3;--ss-scrim:#07080a">
   <div class="scroll-scrub__stage">
     <div aria-hidden="true" class="scroll-scrub__media">
       <figure class="scroll-scrub__layer scroll-scrub__layer--scene" data-scroll-scrub-layer style="--ss-mobile-position:50% 50%;--ss-object-position:50% 50%"><picture class="scroll-scrub__picture"><source media="(hover: none) and (pointer: coarse), (max-width: 860px)" srcset="assets/world/hero-mobile-poster.jpg?v=2"/><img alt="" class="scroll-scrub__poster" decoding="async" fetchpriority="high" loading="eager" src="assets/world/hero-poster.jpg?v=2"/></picture></figure>
     </div>
     <div aria-hidden="true" class="scroll-scrub__scrim"></div>
   </div>
-  <div aria-hidden="true" class="scroll-scrub__progress"><span></span></div>
-  <nav aria-label="Seções" class="scroll-scrub__route">
-    <a href="#inicio" class="scroll-scrub__route-button" aria-current="step"><span>Início</span></a>
-    <a href="#treinos" class="scroll-scrub__route-button"><span>Treinos</span></a>
-    <a href="#nutricao" class="scroll-scrub__route-button"><span>Nutrição</span></a>
-    <a href="#desafios" class="scroll-scrub__route-button"><span>Desafios</span></a>
-    <a href="#gestao" class="scroll-scrub__route-button"><span>Gestão</span></a>
-    <a href="aluno.html" class="scroll-scrub__route-button lp-route-aluno"><span>Sou aluno</span></a>
-  </nav>
   <div class="scroll-scrub__story">
-
-    <!-- Faixa 1 (vídeo: academia) — Herói -->
-    <div class="lp-band" data-scroll-scrub-band id="inicio">
-      <!-- Trilho do vídeo: o vídeo de entrada roda inteiro aqui, sem texto
-           por cima (logo → frase → aparelhos). Ele termina quando o bloco do
-           texto começa a entrar (endAt nas cenas, no fim da página). -->
-      <div class="lp-hero-trilho" aria-hidden="true"></div>
-      <!-- Depois do vídeo: o texto sobe num degradê escuro que cobre a última
-           imagem e termina onde começa a parte branca. -->
-      <div class="lp-hero-sheet" id="hero-texto">
-      <header class="lp-container lp-hero">
-        <div class="lp-panel">
-          <h2><span class="f-hand">Saúde</span> manda em tudo.</h2>
-          <p><span class="f-hand">Pense em treinar,</span> deixe os dados com a gente!</p>
-          <div class="lp-actions">
-            <a class="btn btn-primary" href="https://querotreinar.com/contratar" target="_blank" rel="noopener noreferrer">Começar teste grátis</a>
-            <a class="btn btn-duvida" href="https://wa.me/5547997236322?text=Ol%C3%A1%21%20Tenho%20d%C3%BAvidas%20sobre%20o%20Quero%20Treinar%20e%20gostaria%20de%20saber%20mais." target="_blank" rel="noopener noreferrer">Tirar dúvidas</a>
+    <div class="qt-hero-band" data-scroll-scrub-band>
+      <div class="qt-hero-trilho" aria-hidden="true"></div>
+      <div class="qt-hero-sheet" id="hero-texto">
+        <div class="qt-wrap qt-hero">
+          <div class="qt-hero__copy">
+            <p class="qt-eyebrow rv">Para Personal Trainers e Nutricionistas</p>
+            <h1 class="qt-hero__title rv">O app de treino e dieta <span class="f-hand">com a sua marca.</span></h1>
+            <p class="qt-hero__lead rv">Treinos, dietas, anamnese, evolução, chat e cobrança num só lugar — entregue num app que tem a sua cara e abre direto na sua tela de login.</p>
+            <div class="qt-actions rv">
+              <a class="qt-btn qt-btn--bone qt-btn--lg" href="https://querotreinar.com/contratar" target="_blank" rel="noopener noreferrer" data-cta="hero">Começar teste grátis <span aria-hidden="true">→</span></a>
+              <a class="qt-btn qt-btn--ghost qt-btn--lg" href="https://wa.me/5547997236322?text=Ol%C3%A1%21%20Tenho%20d%C3%BAvidas%20sobre%20o%20Quero%20Treinar%20e%20gostaria%20de%20saber%20mais." target="_blank" rel="noopener noreferrer" data-cta="hero-whatsapp"><svg class="qt-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5 5.3 16A8 8 0 1 1 8 18.7L4 19.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Tirar dúvidas no WhatsApp</a>
+            </div>
+            <ul class="qt-proof rv" aria-label="Destaques">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7" /></svg>Teste grátis</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7" /></svg>Seu logo, suas cores, seu nome</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7" /></svg>PIX e cartão integrados</li>
+            </ul>
           </div>
-          <div class="lp-actions lp-actions-aluno">
-            <a class="btn btn-aluno" href="aluno.html">Sou aluno</a>
+          <div class="qt-hero__visual rv" aria-hidden="true">
+            <img class="qt-hero__nb" src="images/hero-notebook.webp" alt="" width="1318" height="973" decoding="async"/>
+            <img class="qt-hero__ph" src="images/hero-phone.webp" alt="" width="1014" height="1920" decoding="async"/>
           </div>
         </div>
-      </header>
+        <div class="qt-wrap">
+          <ul class="qt-ticker rv" aria-label="Tudo num só lugar">
+            <li>Treinos</li><li>Dietas</li><li>Anamnese</li><li>Evolução</li><li>Chat</li><li>Cobrança</li><li>Desafios</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 · A dor -->
+<section class="qt-sec qt-sec--bone" id="problema" aria-labelledby="t-problema">
+  <div class="qt-wrap">
+    <p class="qt-label rv"><b>01</b> O problema</p>
+    <h2 class="qt-h2 rv" id="t-problema">Pare de juntar <span class="qt-nw"><span class="qt-strike">planilha</span>,</span> <span class="qt-strike" style="--sd:.15s">PDF</span> e <span class="qt-nw"><span class="qt-strike" style="--sd:.3s">WhatsApp</span>.</span></h2>
+    <div class="qt-vs">
+      <div class="qt-vs__col qt-vs__col--antes rv">
+        <p class="qt-vs__tag">Hoje</p>
+        <ul>
+          <li>Treino numa planilha, dieta num PDF</li>
+          <li>Conversa e cobrança perdidas no WhatsApp</li>
+          <li>Informação do aluno espalhada em mil apps</li>
+          <li>Cobrar inadimplente na mão</li>
+          <li>Seu trabalho dentro do app dos outros</li>
+        </ul>
+      </div>
+      <div class="qt-vs__col qt-vs__col--depois rv">
+        <p class="qt-vs__tag">Com o Quero Treinar</p>
+        <ul>
+          <li>Treino e dieta no mesmo app do aluno</li>
+          <li>Chat em tempo real com aluno e equipe</li>
+          <li>Treinos, evolução e progresso numa tela só</li>
+          <li>Inadimplência trava treino e dieta sozinha</li>
+          <li>Um app com <b>a sua</b> logo, cores e nome</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 · Para quem -->
+<section class="qt-sec qt-sec--ink" id="para-quem" aria-labelledby="t-quem">
+  <div class="qt-wrap">
+    <p class="qt-label rv"><b>02</b> Para quem é</p>
+    <h2 class="qt-h2 rv" id="t-quem">Feito para quem <span class="f-hand">orienta.</span></h2>
+    <div class="qt-quem">
+      <article class="qt-quem__card rv">
+        <p class="qt-quem__kicker">Personal Trainer</p>
+        <h3>Monte o treino. <span class="f-hand">O app faz o resto.</span></h3>
+        <ul class="qt-check">
+          <li>Montagem de treinos com vídeo, direto no app do aluno</li>
+          <li>Treino com IA: gere, valide e salve do seu jeito</li>
+          <li>Player com voz: o aluno fala a carga e o treino avança</li>
+          <li>Desafios, ranking, recordes e ofensiva que viram hábito</li>
+        </ul>
+        <a class="qt-btn qt-btn--bone" href="https://querotreinar.com/contratar" target="_blank" rel="noopener noreferrer" data-cta="personal">Testar grátis como Personal</a>
+      </article>
+      <article class="qt-quem__card rv">
+        <p class="qt-quem__kicker">Nutricionista</p>
+        <h3>Ei, Nutri, <span class="f-hand">tem para você também!</span></h3>
+        <ul class="qt-check">
+          <li>Dietas com a tabela TACO e macros reais calculados sozinhos</li>
+          <li>Substituições por alimento e lista de compras no app do aluno</li>
+          <li>Já tem a dieta em PDF? A IA importa tudo para o sistema</li>
+          <li>Anamnese nutricional por link, com fotos</li>
+        </ul>
+        <a class="qt-btn qt-btn--bone" href="https://querotreinar.com/contratar" target="_blank" rel="noopener noreferrer" data-cta="nutri">Testar grátis como Nutri</a>
+      </article>
+    </div>
+    <div class="qt-juntos rv">
+      <img src="images/vinculados.webp" alt="Tela de vínculo entre nutricionista e personal, com alunos compartilhados" width="471" height="258" loading="lazy" decoding="async" data-zoom/>
+      <div>
+        <h3>Personal e Nutri, <span class="f-hand">no mesmo aluno.</span></h3>
+        <p>Vincule-se a um profissional que usa o app e compartilhem os mesmos alunos. Dieta e treino centralizados num só lugar — uma solução completa para o seu aluno. Atenda sozinho ou em equipe.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · Veja funcionando (abas com os vídeos) -->
+<section class="qt-sec qt-sec--ink2" id="funcionando" aria-labelledby="t-func">
+  <div class="qt-wrap">
+    <p class="qt-label rv"><b>03</b> Veja funcionando</p>
+    <h2 class="qt-h2 rv" id="t-func">Menos tempo montando. <span class="f-hand">Mais tempo atendendo.</span></h2>
+    <div class="qt-tabs rv" role="tablist" aria-label="Demonstrações">
+      <button type="button" role="tab" id="tab-treino" aria-controls="pn-treino" aria-selected="true">Montagem de treinos</button>
+      <button type="button" role="tab" id="tab-ia" aria-controls="pn-ia" aria-selected="false" tabindex="-1">Treino com IA</button>
+      <button type="button" role="tab" id="tab-dieta" aria-controls="pn-dieta" aria-selected="false" tabindex="-1">Dietas inteligentes</button>
+      <button type="button" role="tab" id="tab-pdf" aria-controls="pn-pdf" aria-selected="false" tabindex="-1">Importar dieta em PDF</button>
+    </div>
+
+    <div class="qt-panel" role="tabpanel" id="pn-treino" aria-labelledby="tab-treino">
+      <div class="qt-panel__media"><video controls playsinline preload="none" poster="images/treino-poster.jpg" aria-label="Demonstração da criação de treino no Quero Treinar"><source src="videos/treino.mp4" type="video/mp4"/></video></div>
+      <div class="qt-panel__copy">
+        <h3>Montagem de treinos</h3>
+        <p>Monte o treino uma vez e ele aparece no app do aluno, com o seu nome na tela de entrada.</p>
+        <ul class="qt-check">
+          <li>Treino com vídeo para o aluno executar certo</li>
+          <li>O aluno registra a carga falando e o treino avança sozinho</li>
+          <li>Recordes (PRs), conquistas e ofensiva automáticos</li>
+        </ul>
       </div>
     </div>
 
-  </div>
-</section>
-
-<!-- Conteúdo depois do herói, por enquanto sobre o fundo listrado -->
-    <!-- Montagem de treinos -->
-<section class="lp-faixa lp-striped-light">
-    <div class="lp-band" id="treinos">
-      <section class="lp-container" aria-label="Montagem de treinos">
-        <a class="lp-aluno-card" href="aluno.html">
-          <span class="lp-aluno-card__text"><span class="f-hand">Se você é aluno,</span> clique aqui.</span>
-          <span class="lp-aluno-card__arrow" aria-hidden="true">→</span>
-        </a>
-        <div class="lp-panel">
-          <div class="lp-feature-row">
-            <div class="lp-media">
-              <video controls preload="metadata" poster="images/treino-poster.jpg" aria-label="Demonstração da criação de treino no Quero Treinar"><source src="videos/treino.mp4" type="video/mp4"/></video>
-              <span class="rotate-hint" aria-hidden="true">📱 Vire o celular na horizontal para ver melhor o vídeo</span>
-            </div>
-            <div class="lp-copy">
-              <h3>Montagem <span class="f-hand">de treinos.</span></h3>
-              <p><span class="f-hand">Pare de juntar planilha, PDF e WhatsApp.</span> O Quero Treinar reúne treinos, dietas, anamnese, evolução, chat e cobrança num só lugar — entregue num app que tem a sua cara e abre direto na sua tela.</p>
-            </div>
-          </div>
-        </div>
-        <div class="lp-panel">
-          <div class="lp-feature-row reverse">
-            <div class="lp-media">
-              <video controls preload="metadata" poster="images/treino-ia-poster.jpg?v=2" aria-label="Demonstração da montagem de treino com IA no Quero Treinar"><source src="videos/treino-ia.mp4?v=2" type="video/mp4"/></video>
-              <span class="rotate-hint" aria-hidden="true">📱 Vire o celular na horizontal para ver melhor o vídeo</span>
-            </div>
-            <div class="lp-copy">
-              <h3>Montagem de treino <span class="f-hand">com IA</span></h3>
-              <p>Monte treinos eficientes com inteligência artificial, mas não se prenda a ela: <span class="f-hand">valide e salve do seu jeito!</span></p>
-            </div>
-          </div>
-        </div>
-        <div class="lp-cta-par">
-          <a class="btn btn-primary" href="https://querotreinar.com/contratar" target="_blank" rel="noopener noreferrer">Quero contratar</a>
-          <a class="btn btn-duvida" href="https://wa.me/5547997236322?text=Ol%C3%A1%21%20Tenho%20d%C3%BAvidas%20sobre%20a%20montagem%20de%20treinos%20no%20Quero%20Treinar." target="_blank" rel="noopener noreferrer">Tirar dúvidas no WhatsApp</a>
-        </div>
-      </section>
-    </div>
-</section>
-
-    <!-- Para Nutricionistas -->
-<section class="lp-faixa lp-striped-dark">
-    <div class="lp-band" id="nutricao">
-      <section class="lp-container" aria-label="Para Nutricionistas">
-        <div class="lp-panel lp-nutri-grupo">
-          <h2 class="lp-section-title"><span class="f-hand">Ei, Nutricionista,</span> tem para você também!</h2>
-          <div class="lp-feature-row">
-            <div class="lp-media">
-              <video controls preload="metadata" poster="images/dieta-poster.jpg" aria-label="Demonstração da montagem de dieta com a Tabela TACO"><source src="videos/dieta.mp4" type="video/mp4"/></video>
-              <span class="rotate-hint" aria-hidden="true">📱 Vire o celular na horizontal para ver melhor o vídeo</span>
-            </div>
-            <div class="lp-copy">
-              <h3>Dietas <span class="f-hand">inteligentes</span></h3>
-              <p>Refeições com alimentos da tabela TACO, substituições por alimento e <span class="f-hand">macros reais calculados automaticamente.</span></p>
-            </div>
-          </div>
-          <div class="lp-feature-row reverse">
-            <div class="lp-media"><img loading="lazy" decoding="async" src="images/vinculados.webp" alt="Tela de vínculo entre nutricionista e personal, com alunos compartilhados"/></div>
-            <div class="lp-copy">
-              <h3>Vincule-se <span class="f-hand">a um Personal</span></h3>
-              <p>Conecte-se a um Personal Trainer que usa o app e compartilhem os mesmos alunos. <span class="f-hand">Dieta e treino centralizados num só lugar</span> — uma solução completa para o seu aluno.</p>
-            </div>
-          </div>
-        </div>
-        <div class="lp-cta-par">
-          <a class="btn btn-primary" href="https://querotreinar.com/contratar" target="_blank" rel="noopener noreferrer">Contratar agora</a>
-          <a class="btn btn-duvida" href="https://wa.me/5547997236322?text=Ol%C3%A1%21%20Tenho%20d%C3%BAvidas%20sobre%20a%20parte%20de%20nutri%C3%A7%C3%A3o%20e%20dietas%20do%20Quero%20Treinar." target="_blank" rel="noopener noreferrer">Falar com a gente</a>
-        </div>
-      </section>
-    </div>
-</section>
-
-    <!-- Desafios -->
-<section class="lp-faixa lp-striped-light">
-    <div class="lp-band lp-band-desafios" id="desafios">
-      <section class="lp-container" aria-label="Desafios">
-        <div class="lp-desafios-card">
-          <img loading="lazy" decoding="async" src="images/desafios-card.webp" alt="Desafios: crie desafios gamificados, inclua alunos ou compartilhe o código"/>
-        </div>
-        <div class="lp-desafios-aluno">
-          <p class="lp-lettering" aria-label="O card que o aluno acessa para criar o desafio"><span class="w f1">O card que o aluno acessa</span> <span class="w f2 big">para criar o desafio</span></p>
-          <img loading="lazy" decoding="async" src="images/desafios-aluno-card.webp" alt="Card Desafios no app do aluno: compete e conquiste, com ranking, metas e conquistas"/>
-        </div>
-        <div class="lp-desafios-phones">
-          <img loading="lazy" decoding="async" src="images/desafios-phone-1.webp" alt="Tela de detalhes do desafio com ranking e pontuação"/>
-          <img loading="lazy" decoding="async" src="images/desafios-phone-2.webp" alt="Tela de criação de novo desafio com tipos de disputa"/>
-        </div>
-        <div class="lp-cta-par">
-          <a class="btn btn-primary" href="https://querotreinar.com/contratar" target="_blank" rel="noopener noreferrer">Quero meu app</a>
-          <a class="btn btn-duvida" href="https://wa.me/5547997236322?text=Ol%C3%A1%21%20Tenho%20d%C3%BAvidas%20sobre%20os%20desafios%20e%20o%20ranking%20do%20Quero%20Treinar." target="_blank" rel="noopener noreferrer">Tirar dúvidas</a>
-        </div>
-      </section>
-    </div>
-</section>
-
-    <!-- Gestão -->
-<section class="lp-faixa lp-striped-dark">
-    <div class="lp-band lp-band-gestao" id="gestao">
-      <div class="lp-gestao-pin">
-        <section class="lp-container" aria-label="Gestão">
-          <div class="lp-panel">
-            <div class="lp-feature-row">
-              <div class="lp-media lp-media-cutout"><img loading="lazy" decoding="async" src="images/gestao-paineis.webp" alt="Painel do profissional: perfil do aluno com treinos, dietas, anamnese e gráficos de evolução"/></div>
-              <div class="lp-copy">
-                <h3><span class="f-hand">Veja tudo</span> em um lugar só.</h3>
-                <p>Veja todas as informações do aluno num lugar só — treinos, evolução, progresso e muito mais. <span class="f-hand">Acompanhe cada detalhe de um jeito simples,</span> sem ficar caçando em mil apps.</p>
-              </div>
-            </div>
-          </div>
-          <div class="lp-cta-par">
-          <a class="btn btn-primary" href="https://querotreinar.com/contratar" target="_blank" rel="noopener noreferrer">Começar agora</a>
-          <a class="btn btn-duvida" href="https://wa.me/5547997236322?text=Ol%C3%A1%21%20Tenho%20d%C3%BAvidas%20sobre%20a%20gest%C3%A3o%20de%20alunos%20no%20Quero%20Treinar." target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
-        </div>
-      </section>
+    <div class="qt-panel" role="tabpanel" id="pn-ia" aria-labelledby="tab-ia" hidden>
+      <div class="qt-panel__media"><video controls playsinline preload="none" poster="images/treino-ia-poster.jpg?v=2" aria-label="Demonstração da montagem de treino com IA no Quero Treinar"><source src="videos/treino-ia.mp4?v=2" type="video/mp4"/></video></div>
+      <div class="qt-panel__copy">
+        <h3>Treino com IA <small>add-on</small></h3>
+        <p>Monte treinos eficientes com inteligência artificial, mas não se prenda a ela: <span class="f-hand">valide e salve do seu jeito!</span></p>
+        <ul class="qt-check">
+          <li>Planos com periodização e cronograma semanal</li>
+          <li>Acompanhe a progressão do aluno</li>
+          <li>A palavra final é sempre sua</li>
+        </ul>
       </div>
     </div>
-</section>
 
-</div>
-
-<!-- Baixe o app (meio da página) -->
-<section class="lp-baixe" id="baixar" aria-label="Baixe o app">
-  <h2>Baixe o app <span class="f-hand">Quero Treinar</span></h2>
-  <p>Treinos, dietas e evolução na palma da mão. Disponível para iPhone e Android.</p>
-  <div class="qt-stores " role="group" aria-label="Baixar o app">
-    <a class="qt-store qt-store--apple" href="https://apps.apple.com/br/app/quero-treinar/id6822551392" target="_blank" rel="noopener noreferrer" aria-label="Baixar o Quero Treinar na App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Baixar na</small><b>App Store</b></span></a>
-    <a class="qt-store qt-store--play" href="https://play.google.com/store/apps/details?id=com.querotreinar.app" target="_blank" rel="noopener noreferrer" aria-label="Baixar o Quero Treinar no Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 1.8 13.4 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#ffce00" d="m16.8 8.6 3.6 2.1c.9.5.9 2.1 0 2.6l-3.6 2.1L13.4 12z"/><path fill="#00f076" d="M3.6 1.8c.4-.2.8-.2 1.2 0l12 6.8-3.4 3.4z"/><path fill="#f83c4b" d="M13.4 12l3.4 3.4-12 6.8c-.4.2-.8.2-1.2 0z"/></svg><span><small>Disponível no</small><b>Google Play</b></span></a>
-  </div>
-</section>
-
-<!-- Fluxo normal do site após a animação (copiado de lp.querotreinar.com) -->
-<section id="nutri-ia" class="lp-static">
-  <div class="lp-container">
-    <h2 class="lp-section-title">Já tem uma dieta? <span class="accent f-hand">Exporte com IA!</span></h2>
-    <p class="lp-ia-sub">Tem um botão onde você insere um PDF com a dieta: a IA analisa e importa tudo para dentro do sistema, cadastrando inclusive os alimentos que ainda não existem na plataforma. Tudo vai direto para o app do aluno.</p>
-    <div class="lp-ia-video">
-      <video controls preload="metadata" poster="images/ia-poster.jpg" aria-label="Importação de dieta em PDF com inteligência artificial"><source src="videos/ia.mp4" type="video/mp4"/></video>
-      <span class="rotate-hint" aria-hidden="true">📱 Vire o celular na horizontal para ver melhor o vídeo</span>
-    </div>
-    <div class="lp-aluno">
-      <div class="lp-copy">
-        <h2 class="f-slab">Como <span class="f-hand">o aluno vê</span></h2>
-        <p>O aplicativo do aluno é intuitivo e facilita o acompanhamento das refeições, opções alimentares e substituições disponíveis.</p>
-        <p>Além de visualizar toda a dieta personalizada por dia, o aluno também pode acessar a lista de compras diretamente pelo aplicativo, copiar os itens necessários e até editar as compras para deixar tudo ainda mais assertivo e adaptado à sua rotina.</p>
-        <p><span class="f-hand">Facilidade é o sobrenome. O nome é 100%.</span> 😎</p>
+    <div class="qt-panel" role="tabpanel" id="pn-dieta" aria-labelledby="tab-dieta" hidden>
+      <div class="qt-panel__media"><video controls playsinline preload="none" poster="images/dieta-poster.jpg" aria-label="Demonstração da montagem de dieta com a Tabela TACO"><source src="videos/dieta.mp4" type="video/mp4"/></video></div>
+      <div class="qt-panel__copy">
+        <h3>Dietas inteligentes</h3>
+        <p>Refeições com alimentos da tabela TACO e <span class="f-hand">macros reais calculados automaticamente.</span></p>
+        <ul class="qt-check">
+          <li>Substituições por alimento</li>
+          <li>Dieta personalizada por dia no app do aluno</li>
+          <li>Lista de compras que o aluno copia e edita</li>
+        </ul>
       </div>
-      <div class="lp-aluno-shot">
-        <img loading="lazy" decoding="async" class="aluno-img" src="images/aluno-ve.webp" alt="Telas do app do aluno: plano alimentar e lista de compras"/>
-        <button type="button" class="aluno-cta" aria-label="Ampliar imagem"><span class="hand" aria-hidden="true">👈</span><span class="cta-text">Clique aqui!</span></button>
+    </div>
+
+    <div class="qt-panel" role="tabpanel" id="pn-pdf" aria-labelledby="tab-pdf" hidden>
+      <div class="qt-panel__media"><video controls playsinline preload="none" poster="images/ia-poster.jpg" aria-label="Importação de dieta em PDF com inteligência artificial"><source src="videos/ia.mp4" type="video/mp4"/></video></div>
+      <div class="qt-panel__copy">
+        <h3>Já tem uma dieta? <span class="f-hand">Exporte com IA!</span></h3>
+        <p>Insira o PDF com a dieta: a IA analisa e importa tudo para dentro do sistema — e vai direto para o app do aluno.</p>
+        <ul class="qt-check">
+          <li>Cadastra até os alimentos que ainda não existem na plataforma</li>
+          <li>Nada de redigitar dieta antiga</li>
+          <li>Seus alunos migram sem perder nada</li>
+        </ul>
       </div>
-    <div class="lp-cta-par">
-      <a class="btn btn-primary" href="https://querotreinar.com/contratar" target="_blank" rel="noopener noreferrer">Quero contratar</a>
-      <a class="btn btn-duvida" href="https://wa.me/5547997236322?text=Ol%C3%A1%21%20Tenho%20d%C3%BAvidas%20sobre%20a%20importa%C3%A7%C3%A3o%20de%20dieta%20com%20IA%20no%20Quero%20Treinar." target="_blank" rel="noopener noreferrer">Tirar dúvidas</a>
     </div>
-    </div>
-  </div>
-</section>
 
-<!-- Recursos (fundo listrado, igual ao lp.querotreinar.com) -->
-<section id="more">
-  <h3 class="title">Recursos</h3>
-  <p class="subtitle">Tudo que o seu <span class="f-hand">acompanhamento</span> precisa.</p>
-  <p class="apoio">Da prescrição à execução, da anamnese à evolução. Pensado para o dia a dia de quem treina e de quem orienta.</p>
-  <ul>
-    <li><img loading="lazy" decoding="async" class="recurso-icon" src="images/icon-player-voz.webp" alt="" aria-hidden="true"/><div><h4>Player com voz</h4><p>O aluno registra a carga falando (‘na primeira série…’) e o treino avança sozinho.</p></div></li>
-    <li><img loading="lazy" decoding="async" class="recurso-icon" src="images/icon-ia.webp" alt="" aria-hidden="true"/><div><h4>Treino e dieta com IA (add-on)</h4><p>Gere planos com periodização e cronograma semanal e acompanhe a progressão.</p></div></li>
-    <li><img loading="lazy" decoding="async" class="recurso-icon" src="images/icon-anamnese.webp" alt="" aria-hidden="true"/><div><h4>Anamnese física e nutricional</h4><p>Link público personalizado pro aluno preencher antes de começar — com fotos.</p></div></li>
-    <li><img loading="lazy" decoding="async" class="recurso-icon" src="images/icon-gamificacao.webp" alt="" aria-hidden="true"/><div><h4>Gamificação</h4><p>Recordes (PRs), conquistas e ofensiva (streak) que viram hábito.</p></div></li>
-    <li><img loading="lazy" decoding="async" class="recurso-icon" src="images/icon-chat.webp" alt="" aria-hidden="true"/><div><h4>Chat com aluno e equipe</h4><p>Tempo real, resposta em grupo e avisos de novas mensagens.</p></div></li>
-    <li><img loading="lazy" decoding="async" class="recurso-icon" src="images/icon-pagamentos.webp" alt="" aria-hidden="true"/><div><h4>Pagamentos integrados</h4><p>PIX, cartão e mensalidade recorrente. Inadimplência trava treino/dieta sozinha.</p></div></li>
-    <li><img loading="lazy" decoding="async" class="recurso-icon" src="images/icon-indique.webp" alt="" aria-hidden="true"/><div><h4>Indique um amigo</h4><p>Seus alunos indicam clientes pelo app e você recebe o contato pronto.</p></div></li>
-    <li><img loading="lazy" decoding="async" class="recurso-icon" src="images/icon-personal-nutri.webp" alt="" aria-hidden="true"/><div><h4>Personal e Nutri juntos</h4><p>Atenda sozinho ou em equipe — treino e dieta no mesmo app.</p></div></li>
-  </ul>
-  <div class="lp-cta-par">
-    <a class="btn btn-primary" href="https://querotreinar.com/contratar" target="_blank" rel="noopener noreferrer">Quero contratar</a>
-    <a class="btn btn-duvida" href="https://wa.me/5547997236322?text=Ol%C3%A1%21%20Tenho%20d%C3%BAvidas%20sobre%20os%20recursos%20do%20Quero%20Treinar." target="_blank" rel="noopener noreferrer">Tirar dúvidas sobre os recursos</a>
-  </div>
-</section>
-
-<!-- Marca própria -->
-<section id="themes">
-  <h2 class="marca-title">Monte seu sistema <span class="f-hand">do seu jeito.</span></h2>
-  <video class="colagem" controls preload="metadata" poster="images/marca-poster.jpg" aria-label="Vídeo: monte seu sistema do seu jeito"><source src="videos/marca.mp4" type="video/mp4"/></video>
-  <div>
-    <h3>Não é o nosso app. <span class="f-hand">É o seu.</span></h3>
-    <img loading="lazy" decoding="async" class="wizard" src="images/marca-wizard.webp" alt="Personalização de cores e nome da marca"/>
-    <p>Personalize cores, logo e nome. Seus alunos instalam um app com a sua identidade na tela inicial — e abrem direto na sua tela de login. Você no centro da relação.</p>
-    <div class="lp-cta-par">
-      <a class="btn btn-primary" href="https://querotreinar.com/contratar" target="_blank" rel="noopener noreferrer">Quero meu app</a>
-      <a class="btn btn-duvida" href="https://wa.me/5547997236322?text=Ol%C3%A1%21%20Tenho%20d%C3%BAvidas%20sobre%20o%20app%20com%20a%20minha%20marca%20%28Quero%20Treinar%29." target="_blank" rel="noopener noreferrer">Tirar dúvidas</a>
+    <div class="qt-cta-line rv">
+      <a class="qt-btn qt-btn--bone" href="https://querotreinar.com/contratar" target="_blank" rel="noopener noreferrer" data-cta="demos">Quero testar grátis</a>
+      <a class="qt-link" href="https://wa.me/5547997236322?text=Ol%C3%A1%21%20Vi%20as%20demonstra%C3%A7%C3%B5es%20e%20tenho%20d%C3%BAvidas%20sobre%20o%20Quero%20Treinar." target="_blank" rel="noopener noreferrer">ou tire dúvidas no WhatsApp →</a>
     </div>
   </div>
 </section>
 
-<!-- Placa "Teste grátis" cavalgando a divisa entre as seções -->
-<div class="teste-badge-wrap">
-  <a class="teste-badge" href="https://querotreinar.com/contratar" target="_blank" rel="noopener noreferrer" aria-label="Teste grátis — contrate o Quero Treinar">
-    <img loading="lazy" decoding="async" src="images/teste-gratis-badge.webp" alt="Placa 3D: Teste grátis"/>
-  </a>
-</div>
-
-<!-- Convite final (fundo verde, igual ao original) -->
-<footer class="lp-convite">
-  <div class="final-cta" id="cta">
-    <img class="convite-logo" src="images/logo-quero-treinar.webp" alt="Quero Treinar"/>
-    <h2 class="cta-title">Um convite especial <span class="f-hand">pra você.</span></h2>
-    <p class="cta-text">Vamos marcar uma conversa? Agende uma reunião sem compromisso para conhecer o Quero Treinar por dentro. A gente te mostra tudo, tira suas dúvidas e ajuda a montar o seu app.</p>
-    <div class="actions">
-      <a class="btn btn-primary" href="https://querotreinar.com/contratar" target="_blank" rel="noopener noreferrer">Quero contratar</a>
-      <a class="btn btn-duvida" href="https://wa.me/5547997236322?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20reuni%C3%A3o%20para%20conhecer%20o%20Quero%20Treinar." target="_blank" rel="noopener noreferrer">Agendar uma reunião</a>
-      <a class="btn btn-secondary" href="https://querotreinar.com" target="_blank" rel="noopener noreferrer">Já tenho conta</a>
+<!-- 04 · Marca própria (o diferencial) -->
+<section class="qt-sec qt-sec--marca" id="marca" aria-labelledby="t-marca">
+  <div class="qt-wrap qt-marca">
+    <div class="qt-marca__copy">
+      <p class="qt-label rv"><b>04</b> Sua marca</p>
+      <h2 class="qt-h2 rv" id="t-marca">Não é o nosso app. <span class="f-hand">É o seu.</span></h2>
+      <p class="qt-lead rv">Personalize cores, logo e nome. Seus alunos instalam um app com a sua identidade na tela inicial — e abrem direto na sua tela de login. <b>Você no centro da relação.</b></p>
+      <ol class="qt-marca__pts rv">
+        <li><span><b>Cores</b> da sua marca em todo o app</span></li>
+        <li><span><b>Logo e nome</b> na tela inicial do celular do aluno</span></li>
+        <li><span><b>Tela de login</b> sua, não a nossa</span></li>
+      </ol>
+      <div class="qt-actions rv">
+        <a class="qt-btn qt-btn--bone qt-btn--lg" href="https://querotreinar.com/contratar" target="_blank" rel="noopener noreferrer" data-cta="marca">Quero meu app</a>
+      </div>
+    </div>
+    <div class="qt-marca__media rv">
+      <video controls playsinline preload="none" poster="images/marca-poster.jpg" aria-label="Vídeo: monte seu sistema do seu jeito"><source src="videos/marca.mp4" type="video/mp4"/></video>
+      <img class="qt-marca__wizard" src="images/marca-wizard.webp" alt="Personalização de cores e nome da marca" width="927" height="457" loading="lazy" decoding="async" data-zoom/>
     </div>
   </div>
+</section>
+
+<!-- 05 · Gestão -->
+<section class="qt-sec qt-sec--ink" id="gestao" aria-labelledby="t-gestao">
+  <div class="qt-wrap qt-gestao">
+    <div class="qt-gestao__copy">
+      <p class="qt-label rv"><b>05</b> Gestão</p>
+      <h2 class="qt-h2 rv" id="t-gestao"><span class="f-hand">Veja tudo</span> em um lugar só.</h2>
+      <p class="qt-lead rv">Todas as informações do aluno numa tela — treinos, dietas, anamnese, evolução e pagamento. Acompanhe cada detalhe de um jeito simples, sem ficar caçando em mil apps.</p>
+      <dl class="qt-gestao__list rv">
+        <div><dt>Evolução</dt><dd>Gráficos do peso por série em cada exercício</dd></div>
+        <div><dt>Financeiro</dt><dd>PIX, cartão e mensalidade recorrente</dd></div>
+        <div><dt>Anamnese</dt><dd>Física e nutricional, por link, com fotos</dd></div>
+        <div><dt>Conversas</dt><dd>Chat em tempo real, resposta em grupo e avisos</dd></div>
+      </dl>
+    </div>
+    <div class="qt-gestao__media rv">
+      <img src="images/gestao-paineis.webp" alt="Painel do profissional: perfil do aluno com treinos, dietas, anamnese e gráficos de evolução" width="894" height="605" loading="lazy" decoding="async" data-zoom/>
+    </div>
+  </div>
+</section>
+
+<!-- 06 · Aluno engajado -->
+<section class="qt-sec qt-sec--ink2" id="aluno-engajado" aria-labelledby="t-eng">
+  <div class="qt-wrap">
+    <p class="qt-label rv"><b>06</b> Retenção</p>
+    <h2 class="qt-h2 rv" id="t-eng">Aluno engajado <span class="f-hand">não cancela.</span></h2>
+    <div class="qt-eng">
+      <article class="qt-eng__card qt-eng__card--tall rv">
+        <div class="qt-eng__phones">
+          <img src="images/desafios-phone-1.webp" alt="Tela de detalhes do desafio com ranking e pontuação" width="620" height="1280" loading="lazy" decoding="async" data-zoom/>
+          <img src="images/desafios-phone-2.webp" alt="Tela de criação de novo desafio com tipos de disputa" width="617" height="1315" loading="lazy" decoding="async" data-zoom/>
+        </div>
+        <h3>Desafios gamificados</h3>
+        <p>Crie desafios, inclua alunos ou compartilhe o código. Ranking, metas e conquistas que fazem o aluno voltar todo dia.</p>
+      </article>
+      <article class="qt-eng__card rv">
+        <img class="qt-eng__shot" src="images/aluno-ve.webp" alt="Telas do app do aluno: plano alimentar e lista de compras" width="1080" height="1350" loading="lazy" decoding="async" data-zoom/>
+        <h3>Um app que o aluno entende</h3>
+        <p>Dieta do dia, substituições e lista de compras. <span class="f-hand">Facilidade é o sobrenome.</span></p>
+      </article>
+      <article class="qt-eng__card qt-eng__card--accent rv">
+        <img class="qt-eng__icon" src="images/icon-indique.webp" alt="" width="256" height="256" loading="lazy" decoding="async"/>
+        <h3>Seus alunos trazem clientes</h3>
+        <p>Com o “Indique um amigo”, o aluno indica pelo app e você recebe o contato pronto.</p>
+        <img class="qt-eng__icon" src="images/icon-gamificacao.webp" alt="" width="256" height="256" loading="lazy" decoding="async"/>
+        <h3>Hábito que se sustenta</h3>
+        <p>Recordes, conquistas e ofensiva (streak) mantêm o aluno treinando.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 07 · Recursos -->
+<section class="qt-sec qt-sec--ink" id="recursos" aria-labelledby="t-rec">
+  <div class="qt-wrap">
+    <p class="qt-label rv"><b>07</b> Recursos</p>
+    <h2 class="qt-h2 rv" id="t-rec">Tudo que o seu <span class="f-hand">acompanhamento</span> precisa.</h2>
+    <p class="qt-lead qt-lead--narrow rv">Da prescrição à execução, da anamnese à evolução. Pensado para o dia a dia de quem treina e de quem orienta.</p>
+    <ul class="qt-rec">
+      <li class="rv"><img src="images/icon-player-voz.webp" alt="" width="256" height="256" loading="lazy" decoding="async"/><h3>Player com voz</h3><p>O aluno registra a carga falando (“na primeira série…”) e o treino avança sozinho.</p></li>
+      <li class="rv"><img src="images/icon-ia.webp" alt="" width="256" height="256" loading="lazy" decoding="async"/><h3>Treino e dieta com IA <small>add-on</small></h3><p>Gere planos com periodização e cronograma semanal e acompanhe a progressão.</p></li>
+      <li class="rv"><img src="images/icon-anamnese.webp" alt="" width="256" height="256" loading="lazy" decoding="async"/><h3>Anamnese física e nutricional</h3><p>Link público personalizado pro aluno preencher antes de começar — com fotos.</p></li>
+      <li class="rv"><img src="images/icon-gamificacao.webp" alt="" width="256" height="256" loading="lazy" decoding="async"/><h3>Gamificação</h3><p>Recordes (PRs), conquistas e ofensiva (streak) que viram hábito.</p></li>
+      <li class="rv"><img src="images/icon-chat.webp" alt="" width="256" height="256" loading="lazy" decoding="async"/><h3>Chat com aluno e equipe</h3><p>Tempo real, resposta em grupo e avisos de novas mensagens.</p></li>
+      <li class="rv"><img src="images/icon-pagamentos.webp" alt="" width="256" height="256" loading="lazy" decoding="async"/><h3>Pagamentos integrados</h3><p>PIX, cartão e mensalidade recorrente. Inadimplência trava treino/dieta sozinha.</p></li>
+      <li class="rv"><img src="images/icon-indique.webp" alt="" width="256" height="256" loading="lazy" decoding="async"/><h3>Indique um amigo</h3><p>Seus alunos indicam clientes pelo app e você recebe o contato pronto.</p></li>
+      <li class="rv"><img src="images/icon-personal-nutri.webp" alt="" width="256" height="256" loading="lazy" decoding="async"/><h3>Personal e Nutri juntos</h3><p>Atenda sozinho ou em equipe — treino e dieta no mesmo app.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 08 · Como começar -->
+<section class="qt-sec qt-sec--bone" id="como-comecar" aria-labelledby="t-passos">
+  <div class="qt-wrap">
+    <p class="qt-label rv"><b>08</b> Como começar</p>
+    <h2 class="qt-h2 rv" id="t-passos">Três séries <span class="f-hand">e você está no ar.</span></h2>
+    <ol class="qt-passos">
+      <li class="rv"><span class="qt-passos__n">Série 1</span><h3>Comece o teste grátis</h3><p>Crie sua conta e conheça o sistema por dentro.</p></li>
+      <li class="rv"><span class="qt-passos__n">Série 2</span><h3>Coloque a sua marca</h3><p>Escolha cores, logo e nome. O app passa a ser seu.</p></li>
+      <li class="rv"><span class="qt-passos__n">Série 3</span><h3>Traga seus alunos</h3><p>Eles preenchem a anamnese pelo seu link e recebem treino e dieta no app.</p></li>
+    </ol>
+    <div class="qt-cta-line rv">
+      <a class="qt-btn qt-btn--moss qt-btn--lg" href="https://querotreinar.com/contratar" target="_blank" rel="noopener noreferrer" data-cta="passos">Começar teste grátis <span aria-hidden="true">→</span></a>
+      <a class="qt-link qt-link--dark" href="https://wa.me/5547997236322?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20reuni%C3%A3o%20para%20conhecer%20o%20Quero%20Treinar." target="_blank" rel="noopener noreferrer">Prefere ver com a gente? Agende uma conversa →</a>
+    </div>
+  </div>
+</section>
+
+<!-- 09 · Dúvidas -->
+<section class="qt-sec qt-sec--ink" id="duvidas" aria-labelledby="t-faq">
+  <div class="qt-wrap qt-faq">
+    <div class="qt-faq__head">
+      <p class="qt-label rv"><b>09</b> Dúvidas</p>
+      <h2 class="qt-h2 rv" id="t-faq">Perguntas <span class="f-hand">frequentes.</span></h2>
+      <p class="qt-lead rv">Não achou a sua? Fale com a gente — respondemos no WhatsApp.</p>
+      <a class="qt-btn qt-btn--ghost rv" href="https://wa.me/5547997236322?text=Ol%C3%A1%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Quero%20Treinar." target="_blank" rel="noopener noreferrer" data-cta="faq-whatsapp"><svg class="qt-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5 5.3 16A8 8 0 1 1 8 18.7L4 19.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Perguntar no WhatsApp</a>
+    </div>
+    <div class="qt-faq__list">
+      <details class="rv" open>
+        <summary>Tem teste grátis?</summary>
+        <p>Sim. Comece o teste grátis e conheça o Quero Treinar por dentro. Se preferir, agende uma reunião sem compromisso: a gente te mostra tudo, tira suas dúvidas e ajuda a montar o seu app.</p>
+      </details>
+      <details class="rv">
+        <summary>O app fica mesmo com a minha marca?</summary>
+        <p>Sim. Você personaliza cores, logo e nome. Seus alunos instalam um app com a sua identidade na tela inicial, e ele abre direto na sua tela de login.</p>
+      </details>
+      <details class="rv">
+        <summary>Como recebo dos meus alunos?</summary>
+        <p>Os pagamentos são integrados: PIX, cartão e mensalidade recorrente. Se o aluno ficar inadimplente, o treino e a dieta travam sozinhos — sem você precisar cobrar.</p>
+      </details>
+      <details class="rv">
+        <summary>A IA monta tudo sozinha?</summary>
+        <p>A IA monta, você decide. Gere treinos e dietas com periodização e cronograma semanal, valide e salve do seu jeito. Treino e dieta com IA é um add-on.</p>
+      </details>
+      <details class="rv">
+        <summary>Já tenho dietas em PDF. Preciso digitar tudo de novo?</summary>
+        <p>Não. Você insere o PDF e a IA analisa e importa tudo para dentro do sistema, cadastrando inclusive os alimentos que ainda não existem na plataforma. A dieta vai direto para o app do aluno.</p>
+      </details>
+      <details class="rv">
+        <summary>Sou Personal e trabalho com uma Nutri (ou o contrário). Funciona?</summary>
+        <p>Funciona. Vocês se vinculam no app e compartilham os mesmos alunos: treino e dieta ficam centralizados num só lugar.</p>
+      </details>
+      <details class="rv">
+        <summary>Quanto custa?</summary>
+        <p>Os planos estão na página de contratação. <a href="https://querotreinar.com/contratar" target="_blank" rel="noopener noreferrer" data-cta="faq-planos">Ver planos e começar o teste grátis →</a></p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Convite final -->
+<section class="qt-final" id="cta" aria-labelledby="t-final">
+  <div class="qt-wrap qt-final__in">
+    <img class="qt-final__logo" src="images/logo-quero-treinar.webp" alt="" width="1000" height="563" loading="lazy" decoding="async"/>
+    <h2 class="qt-h2 rv" id="t-final">Seu app, sua marca, <span class="f-hand">seus alunos.</span></h2>
+    <p class="qt-lead rv">Comece hoje o teste grátis. Ou marque uma conversa sem compromisso: a gente te mostra tudo, tira suas dúvidas e ajuda a montar o seu app.</p>
+    <div class="qt-actions qt-actions--center rv">
+      <a class="qt-btn qt-btn--bone qt-btn--lg" href="https://querotreinar.com/contratar" target="_blank" rel="noopener noreferrer" data-cta="final">Começar teste grátis <span aria-hidden="true">→</span></a>
+      <a class="qt-btn qt-btn--ghost qt-btn--lg" href="https://wa.me/5547997236322?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20reuni%C3%A3o%20para%20conhecer%20o%20Quero%20Treinar." target="_blank" rel="noopener noreferrer" data-cta="final-reuniao">Agendar uma reunião</a>
+    </div>
+    <p class="qt-final__login rv">Já tem conta? <a href="https://querotreinar.com" target="_blank" rel="noopener noreferrer">Entrar</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="qt-foot">
+  <div class="qt-wrap qt-foot__in">
+    <div class="qt-foot__brand">
+      <img src="images/logo-quero-treinar.webp" alt="Quero Treinar" width="1000" height="563" loading="lazy" decoding="async"/>
+      <p>O app de treino e dieta com a sua marca.<br/><span class="f-hand">Saúde manda em tudo!</span></p>
+    </div>
+    <nav class="qt-foot__cols" aria-label="Rodapé">
+      <div>
+        <h3>Produto</h3>
+        <a href="#recursos">Recursos</a>
+        <a href="#marca">Marca própria</a>
+        <a href="#para-quem">Para Personal</a>
+        <a href="#para-quem">Para Nutri</a>
+        <a href="https://querotreinar.com/contratar" target="_blank" rel="noopener noreferrer">Planos</a>
+      </div>
+      <div>
+        <h3>Conta</h3>
+        <a href="https://querotreinar.com" target="_blank" rel="noopener noreferrer">Entrar</a>
+        <a href="https://querotreinar.com/contratar" target="_blank" rel="noopener noreferrer">Teste grátis</a>
+        <a href="https://wa.me/5547997236322?text=Ol%C3%A1%21%20Tenho%20d%C3%BAvidas%20sobre%20o%20Quero%20Treinar." target="_blank" rel="noopener noreferrer">Contato</a>
+      </div>
+      <div class="qt-foot__aluno">
+        <h3>É aluno?</h3>
+        <a href="aluno.html">Acessar a página do aluno</a>
+        <div class="qt-stores" role="group" aria-label="Baixar o app">
+          <a class="qt-store qt-store--apple" href="https://apps.apple.com/br/app/quero-treinar/id6822551392" target="_blank" rel="noopener noreferrer" aria-label="Baixar o Quero Treinar na App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Baixar na</small><b>App Store</b></span></a>
+          <a class="qt-store qt-store--play" href="https://play.google.com/store/apps/details?id=com.querotreinar.app" target="_blank" rel="noopener noreferrer" aria-label="Baixar o Quero Treinar no Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 1.8 13.4 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#ffce00" d="m16.8 8.6 3.6 2.1c.9.5.9 2.1 0 2.6l-3.6 2.1L13.4 12z"/><path fill="#00f076" d="M3.6 1.8c.4-.2.8-.2 1.2 0l12 6.8-3.4 3.4z"/><path fill="#f83c4b" d="M13.4 12l3.4 3.4-12 6.8c-.4.2-.8.2-1.2 0z"/></svg><span><small>Disponível no</small><b>Google Play</b></span></a>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <p class="qt-foot__copy">© <span id="qt-ano">2026</span> Quero Treinar · Saúde manda em tudo!</p>
 </footer>
 
-<!-- Rodapé global -->
-<section id="globalfooter">
-  <div class="wrap">
-    <a class="logo" href="#inicio"><span class="brandmark">Quero Treinar</span></a>
-    <h2>O app de treino e dieta com a sua marca.</h2>
-    <ul class="cols">
-      <li>
-        <h3>Produto</h3>
-        <ul>
-          <li><a href="#more">Recursos</a></li>
-          <li><a href="#themes">Marca própria</a></li>
-          <li><a href="#nutricao">Para Personal</a></li>
-          <li><a href="#nutricao">Para Nutri</a></li>
-          <li><a href="https://querotreinar.com/contratar" target="_blank" rel="noreferrer">Preços</a></li>
-        </ul>
-      </li>
-      <li>
-        <h3>Conta</h3>
-        <ul>
-          <li><a href="https://querotreinar.com" target="_blank" rel="noreferrer">Entrar</a></li>
-          <li><a href="#cta">Criar conta</a></li>
-          <li><a href="#cta">Teste grátis</a></li>
-        </ul>
-      </li>
-      <li>
-        <h3>Legal</h3>
-        <ul>
-          <li><a href="#">Termos</a></li>
-          <li><a href="#">Privacidade</a></li>
-          <li><a href="https://wa.me/5547997236322?text=Ol%C3%A1%21%20Tenho%20d%C3%BAvidas%20sobre%20o%20Quero%20Treinar." target="_blank" rel="noreferrer">Contato</a></li>
-        </ul>
-      </li>
-    </ul>
-    <p class="qt-baixe-label">Baixe o app</p>
-    <div class="qt-stores " role="group" aria-label="Baixar o app">
-      <a class="qt-store qt-store--apple" href="https://apps.apple.com/br/app/quero-treinar/id6822551392" target="_blank" rel="noopener noreferrer" aria-label="Baixar o Quero Treinar na App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Baixar na</small><b>App Store</b></span></a>
-      <a class="qt-store qt-store--play" href="https://play.google.com/store/apps/details?id=com.querotreinar.app" target="_blank" rel="noopener noreferrer" aria-label="Baixar o Quero Treinar no Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 1.8 13.4 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#ffce00" d="m16.8 8.6 3.6 2.1c.9.5.9 2.1 0 2.6l-3.6 2.1L13.4 12z"/><path fill="#00f076" d="M3.6 1.8c.4-.2.8-.2 1.2 0l12 6.8-3.4 3.4z"/><path fill="#f83c4b" d="M13.4 12l3.4 3.4-12 6.8c-.4.2-.8.2-1.2 0z"/></svg><span><small>Disponível no</small><b>Google Play</b></span></a>
-    </div>
-    <p class="copyright">© <span id="qt-ano">2026</span> Quero Treinar · Saúde manda em tudo!</p>
-  </div>
-</section>
-
-<div class="lp-lightbox" id="lp-lightbox" role="dialog" aria-label="Imagem ampliada">
-  <button type="button" class="lp-lightbox-close" aria-label="Fechar">✕</button>
-  <img src="" alt=""/>
+<!-- Barra fixa no celular: aparece depois do herói -->
+<div class="qt-mbar" aria-label="Ações rápidas">
+  <a class="qt-btn qt-btn--bone" href="https://querotreinar.com/contratar" target="_blank" rel="noopener noreferrer" data-cta="mobile-bar">Começar teste grátis</a>
+  <a class="qt-mbar__wa" href="https://wa.me/5547997236322?text=Ol%C3%A1%21%20Tenho%20d%C3%BAvidas%20sobre%20o%20Quero%20Treinar%20e%20gostaria%20de%20saber%20mais." target="_blank" rel="noopener noreferrer" aria-label="Tirar dúvidas no WhatsApp" data-cta="mobile-bar-whatsapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5 5.3 16A8 8 0 1 1 8 18.7L4 19.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 9.6c.2 1.9 2.4 4.1 4.6 4.6l1-1-1.4-.8-.6.5c-.8-.4-1.5-1.1-1.9-1.9l.5-.6-.8-1.4-1.4.6Z" fill="currentColor"/></svg></a>
 </div>
 
 <!-- Seta pulsando: avisa que é preciso rolar para o vídeo andar -->
@@ -355,158 +456,18 @@ try {
   <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </div>
 
-<!-- Botões de download fixos no canto inferior durante o vídeo de entrada -->
-<div class="qt-stores qt-stores--float" role="group" aria-label="Baixar o app">
-  <a class="qt-store qt-store--apple" href="https://apps.apple.com/br/app/quero-treinar/id6822551392" target="_blank" rel="noopener noreferrer" aria-label="Baixar o Quero Treinar na App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Baixar na</small><b>App Store</b></span></a>
-  <a class="qt-store qt-store--play" href="https://play.google.com/store/apps/details?id=com.querotreinar.app" target="_blank" rel="noopener noreferrer" aria-label="Baixar o Quero Treinar no Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 1.8 13.4 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#ffce00" d="m16.8 8.6 3.6 2.1c.9.5.9 2.1 0 2.6l-3.6 2.1L13.4 12z"/><path fill="#00f076" d="M3.6 1.8c.4-.2.8-.2 1.2 0l12 6.8-3.4 3.4z"/><path fill="#f83c4b" d="M13.4 12l3.4 3.4-12 6.8c-.4.2-.8.2-1.2 0z"/></svg><span><small>Disponível no</small><b>Google Play</b></span></a>
+<div class="qt-lightbox" id="qt-lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+  <button type="button" class="qt-lightbox__close" aria-label="Fechar">✕</button>
+  <img src="" alt=""/>
 </div>
 
-</main>
 <script>
-/* Lightbox com zoom: toque numa imagem para abrir; pinça com os dedos para
-   ampliar, arraste para mover, duplo-toque alterna o zoom, roda do mouse no
-   desktop. Fecha no ✕, no fundo ou com Esc. */
-(function () {
-  document.addEventListener("DOMContentLoaded", function () {
-    var box = document.getElementById("lp-lightbox");
-    if (!box) return;
-    var img = box.querySelector("img");
-    var closeBtn = box.querySelector(".lp-lightbox-close");
-    var scale = 1, tx = 0, ty = 0;
-    var startDist = 0, startScale = 1, startX = 0, startY = 0, startTx = 0, startTy = 0, lastTap = 0;
-
-    function apply() {
-      img.style.transform = "translate(" + tx + "px," + ty + "px) scale(" + scale + ")";
-    }
-    function reset() { scale = 1; tx = 0; ty = 0; apply(); }
-    var lockedY = 0;
-    function open(src, alt) {
-      img.src = src; img.alt = alt || "";
-      reset();
-      box.classList.add("open");
-      // Trava de rolagem que funciona no iOS (overflow:hidden no body não é
-      // confiável lá e faz a página "pular").
-      lockedY = window.scrollY || window.pageYOffset;
-      document.body.style.position = "fixed";
-      document.body.style.top = -lockedY + "px";
-      document.body.style.left = "0";
-      document.body.style.right = "0";
-      window.__qtScrubPaused = true;
-    }
-    function close() {
-      if (!box.classList.contains("open")) return;
-      box.classList.remove("open");
-      document.body.style.position = "";
-      document.body.style.top = "";
-      document.body.style.left = "";
-      document.body.style.right = "";
-      // Volta instantânea (o scroll suave da página animaria o retorno).
-      var html = document.documentElement;
-      var prev = html.style.scrollBehavior;
-      html.style.scrollBehavior = "auto";
-      window.scrollTo(0, lockedY);
-      html.style.scrollBehavior = prev;
-      window.__qtScrubPaused = false;
-    }
-
-    var sel = ".lp-media img, .lp-screenshots img, .lp-desafios-card img, " +
-      ".lp-desafios-aluno img, .lp-desafios-phones img, .lp-aluno-shot img, #themes .wizard";
-    document.querySelectorAll(sel).forEach(function (el) {
-      el.classList.add("lp-zoomable");
-      el.addEventListener("click", function () { open(el.currentSrc || el.src, el.alt); });
-    });
-    var alunoBtn = document.querySelector(".aluno-cta");
-    if (alunoBtn) {
-      alunoBtn.addEventListener("click", function () {
-        var im = document.querySelector(".aluno-img");
-        if (im) open(im.currentSrc || im.src, im.alt);
-      });
-    }
-
-    closeBtn.addEventListener("click", close);
-    // Toque/clique simples fecha (inclusive na imagem, quando sem zoom).
-    box.addEventListener("click", function (e) {
-      if (e.target === box || (e.target === img && scale === 1)) close();
-    });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
-    // Nunca deixar a página travada se a aba sair ou o usuário voltar.
-    window.addEventListener("pagehide", close);
-    window.addEventListener("popstate", close);
-
-    box.addEventListener("wheel", function (e) {
-      e.preventDefault();
-      scale = Math.min(6, Math.max(1, scale * (e.deltaY < 0 ? 1.15 : 0.87)));
-      if (scale === 1) { tx = 0; ty = 0; }
-      apply();
-    }, { passive: false });
-
-    function dist(t) {
-      return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
-    }
-    box.addEventListener("touchstart", function (e) {
-      if (e.touches.length === 2) {
-        startDist = dist(e.touches);
-        startScale = scale;
-      } else if (e.touches.length === 1) {
-        startX = e.touches[0].clientX; startY = e.touches[0].clientY;
-        startTx = tx; startTy = ty;
-        var now = Date.now();
-        if (now - lastTap < 300) {
-          if (scale > 1) { reset(); } else { scale = 2.5; apply(); }
-        }
-        lastTap = now;
-      }
-    }, { passive: true });
-    box.addEventListener("touchmove", function (e) {
-      e.preventDefault();
-      if (e.touches.length === 2) {
-        scale = Math.min(6, Math.max(1, startScale * dist(e.touches) / startDist));
-        apply();
-      } else if (e.touches.length === 1 && scale > 1) {
-        tx = startTx + (e.touches[0].clientX - startX);
-        ty = startTy + (e.touches[0].clientY - startY);
-        apply();
-      }
-    }, { passive: false });
-    box.addEventListener("touchend", function () {
-      if (scale === 1) { tx = 0; ty = 0; apply(); }
-    });
-  });
-})();
-</script>
-<script>
-/* Cenas da animação de fundo desta página (from/to = trecho do vídeo que o
-   scroll percorre). Nutrição fica na cozinha (início do cap3); Desafios toca a
-   metade final do cap3 — o voo de chegada à arena terminando no pódio; Gestão
-   parte do pódio (início do cap4) até o painel de controle. */
+/* Cena do vídeo de entrada: termina quando o bloco do texto começa a entrar. */
 window.QT_SCENES = [
   { clip: "assets/world/hero.mp4?v=2", mobileClip: "assets/world/hero-mobile.mp4?v=2", linger: 0, endAt: "#hero-texto" },
 ];
 </script>
-<script>
-(function () {
-  var box = document.querySelector(".qt-stores--float");
-  var hero = document.querySelector("#inicio");
-  var hint = document.querySelector(".qt-scroll-hint");
-  if (!box || !hero) return;
-  var tick = false;
-  function update() {
-    tick = false;
-    /* A seta some assim que a pessoa começa a rolar (e volta no topo). */
-    if (hint) hint.classList.toggle("is-hidden", (window.scrollY || window.pageYOffset) > window.innerHeight * 0.15);
-    var fim = hero.getBoundingClientRect().bottom;
-    /* Some quando a parte branca começa a aparecer. */
-    box.classList.toggle("is-hidden", fim < window.innerHeight);
-  }
-  window.addEventListener("scroll", function () {
-    if (!tick) { tick = true; requestAnimationFrame(update); }
-  }, { passive: true });
-  window.addEventListener("resize", update);
-  update();
-})();
-</script>
 <script src="assets/site.js?v=10"></script>
-<script src="assets/anime.umd.min.js" defer></script>
-<script src="assets/reveal.js?v=6" defer></script>
+<script src="assets/lp-v2.js?v=1" defer></script>
 </body>
 </html>
