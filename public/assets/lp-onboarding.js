@@ -57,37 +57,42 @@
       cel: { x: 742, y: 180, w: 232, h: 456, pad: 0.88 },
       rel: { x: 26, y: 262, w: 176, h: 236, pad: 0.8 },
     };
-    var CAMERA = [[0, "todos"], [0.1, "todos"], [0.21, "mac"], [0.37, "mac"], [0.47, "cel"], [0.62, "cel"], [0.71, "rel"], [0.84, "rel"], [0.93, "todos"], [1, "todos"]];
+    /* Linha do tempo (p de 0 a 1). Sem pausa no começo: a primeira rolagem
+       já tira o texto e leva a câmera ao computador. */
+    var CAMERA = [[0, "todos"], [0.14, "mac"], [0.3, "mac"], [0.4, "cel"], [0.58, "cel"], [0.67, "rel"], [0.82, "rel"], [0.91, "todos"], [1, "todos"]];
 
     /* Aparelhos: deslocamento (x, y em px do rig) e opacidade por capítulo. */
     var DEV = {
-      mac: { el: $(".ob-dev--mac"), keys: [[0, { x: 0, y: 0, o: 1 }], [0.37, { x: 0, y: 0, o: 1 }], [0.47, { x: 0, y: 0, o: 0.06 }], [0.62, { x: 0, y: 0, o: 0.06 }], [0.71, { x: 0, y: 0, o: 0 }], [0.84, { x: 0, y: 0, o: 0 }], [0.93, { x: 0, y: 0, o: 1 }]] },
-      cel: { el: $(".ob-dev--phone"), keys: [[0, { x: 0, y: 0, o: 1 }], [0.1, { x: 0, y: 0, o: 1 }], [0.21, { x: 150, y: 30, o: 0.12 }], [0.37, { x: 150, y: 30, o: 0.12 }], [0.47, { x: 0, y: 0, o: 1 }], [0.62, { x: 0, y: 0, o: 1 }], [0.71, { x: 0, y: 0, o: 0.14 }], [0.84, { x: 0, y: 0, o: 0.14 }], [0.93, { x: 0, y: 0, o: 1 }]] },
-      rel: { el: $(".ob-dev--watch"), keys: [[0, { x: 0, y: 0, o: 1 }], [0.1, { x: 0, y: 0, o: 1 }], [0.21, { x: -130, y: 30, o: 0 }], [0.37, { x: -130, y: 30, o: 0 }], [0.47, { x: 0, y: 0, o: 0.1 }], [0.62, { x: 0, y: 0, o: 0.1 }], [0.71, { x: 0, y: 0, o: 1 }], [0.93, { x: 0, y: 0, o: 1 }]] },
+      mac: { el: $(".ob-dev--mac"), keys: [[0, { x: 0, y: 0, o: 1 }], [0.3, { x: 0, y: 0, o: 1 }], [0.4, { x: 0, y: 0, o: 0.06 }], [0.58, { x: 0, y: 0, o: 0.06 }], [0.67, { x: 0, y: 0, o: 0 }], [0.82, { x: 0, y: 0, o: 0 }], [0.91, { x: 0, y: 0, o: 1 }]] },
+      cel: { el: $(".ob-dev--phone"), keys: [[0, { x: 0, y: 0, o: 1 }], [0.14, { x: 150, y: 30, o: 0.12 }], [0.3, { x: 150, y: 30, o: 0.12 }], [0.4, { x: 0, y: 0, o: 1 }], [0.58, { x: 0, y: 0, o: 1 }], [0.67, { x: 0, y: 0, o: 0.14 }], [0.82, { x: 0, y: 0, o: 0.14 }], [0.91, { x: 0, y: 0, o: 1 }]] },
+      rel: { el: $(".ob-dev--watch"), keys: [[0, { x: 0, y: 0, o: 1 }], [0.14, { x: -130, y: 30, o: 0 }], [0.3, { x: -130, y: 30, o: 0 }], [0.4, { x: 0, y: 0, o: 0.1 }], [0.58, { x: 0, y: 0, o: 0.1 }], [0.67, { x: 0, y: 0, o: 1 }], [0.91, { x: 0, y: 0, o: 1 }]] },
     };
 
     /* Telas: cada janela [início, fim] troca para a próxima tela. */
     var TELAS = [
-      { box: $(".dv-mac .ob-scr"), modo: "fade", janelas: [[0.25, 0.31], [0.88, 0.92]] },
-      { box: $(".dv-phone .ob-scr"), modo: "push", janelas: [[0.51, 0.55], [0.575, 0.615], [0.89, 0.93]] },
-      { box: $(".dv-watch .ob-scr"), modo: "zoom", janelas: [[0.72, 0.75], [0.775, 0.805], [0.89, 0.92]] },
+      { box: $(".dv-mac .ob-scr"), modo: "fade", janelas: [[0.18, 0.24], [0.86, 0.9]] },
+      { box: $(".dv-phone .ob-scr"), modo: "push", janelas: [[0.48, 0.53], [0.87, 0.91]] },
+      { box: $(".dv-watch .ob-scr"), modo: "zoom", janelas: [[0.69, 0.72], [0.745, 0.775], [0.87, 0.9]] },
     ].map(function (t) { t.imgs = t.box ? Array.prototype.slice.call(t.box.querySelectorAll(":scope > img")) : []; return t; });
 
     /* Textos dos capítulos. */
     var TXT = [
-      { el: $(".ob-txt--hero"), keys: [[0, { o: 1, y: 0 }], [0.07, { o: 1, y: 0 }], [0.13, { o: 0, y: -36 }]] },
-      { el: $('[data-ob="1"]'), keys: [[0.14, { o: 0, y: 36 }], [0.2, { o: 1, y: 0 }], [0.37, { o: 1, y: 0 }], [0.42, { o: 0, y: -36 }]] },
-      { el: $('[data-ob="2"]'), keys: [[0.42, { o: 0, y: 36 }], [0.47, { o: 1, y: 0 }], [0.62, { o: 1, y: 0 }], [0.67, { o: 0, y: -36 }]] },
-      { el: $('[data-ob="3"]'), keys: [[0.67, { o: 0, y: 36 }], [0.72, { o: 1, y: 0 }], [0.84, { o: 1, y: 0 }], [0.885, { o: 0, y: -36 }]] },
-      { el: $('[data-ob="4"]'), keys: [[0.885, { o: 0, y: 36 }], [0.935, { o: 1, y: 0 }], [1, { o: 1, y: 0 }]] },
+      { el: $(".ob-txt--hero"), keys: [[0, { o: 1, y: 0 }], [0.065, { o: 0, y: -36 }]] },
+      { el: $('[data-ob="1"]'), keys: [[0.06, { o: 0, y: 36 }], [0.12, { o: 1, y: 0 }], [0.3, { o: 1, y: 0 }], [0.35, { o: 0, y: -36 }]] },
+      { el: $('[data-ob="2"]'), keys: [[0.35, { o: 0, y: 36 }], [0.4, { o: 1, y: 0 }], [0.58, { o: 1, y: 0 }], [0.63, { o: 0, y: -36 }]] },
+      { el: $('[data-ob="3"]'), keys: [[0.63, { o: 0, y: 36 }], [0.68, { o: 1, y: 0 }], [0.82, { o: 1, y: 0 }], [0.86, { o: 0, y: -36 }]] },
+      { el: $('[data-ob="4"]'), keys: [[0.86, { o: 0, y: 36 }], [0.91, { o: 1, y: 0 }], [1, { o: 1, y: 0 }]] },
     ];
-    var CAP = [[0.14, 0.42], [0.42, 0.67], [0.67, 0.885], [0.885, 1]];
+    var CAP = [[0.06, 0.35], [0.35, 0.63], [0.63, 0.86], [0.86, 1]];
+    var ALVO_CAP = [0.22, 0.5, 0.75, 0.97];
     var steps = $$(".ob-steps button");
 
-    /* Detalhes: notificação, toques, vibração, aviso no painel, sincronia. */
+    /* Detalhes: notificação, toque, vibração, aviso no painel, sincronia. */
     var banner = $(".ob-banner"), toast = $(".ob-toast");
     var taps = $$(".ob-tap");
-    var TAP = [[0.49, 0.512], [0.552, 0.574]];
+    var TAP = [[0.455, 0.478]];
+    var BANNER = [[0.4, 0], [0.425, 1], [0.448, 1], [0.462, 0]];
+    var VIBRA = 0.778, SYNC = 0.88, TOAST = [[0.915, 0], [0.945, 1]];
     var watchPop = $(".ob-dev--watch .dv-watch");
     var paths = $$(".ob-sync path"), dots = $$(".ob-sync circle");
     var lens = paths.map(function (pa) { try { return pa.getTotalLength(); } catch (e) { return 300; } });
@@ -176,7 +181,7 @@
         var x = v.x;
         if (k === "rel" && watchPop) {
           // Vibra quando o descanso acaba.
-          var t = clamp((p - 0.805) / 0.03, 0, 1);
+          var t = clamp((p - VIBRA) / 0.03, 0, 1);
           watchPop.style.transform = t > 0 && t < 1 ? "translate3d(" + (Math.sin(t * Math.PI * 10) * 3 * (1 - t)).toFixed(2) + "px,0,0)" : "";
         }
         d.el.style.transform = "translate3d(" + x.toFixed(1) + "px," + v.y.toFixed(1) + "px,0)";
@@ -195,7 +200,7 @@
 
       // Notificação no celular
       if (banner) {
-        var b = track([[0.445, 0], [0.47, 1], [0.488, 1], [0.503, 0]], p);
+        var b = track(BANNER, p);
         banner.style.opacity = b.toFixed(3);
         banner.style.transform = "translate3d(0," + ((1 - b) * -140).toFixed(1) + "%,0)";
       }
@@ -208,9 +213,9 @@
       });
       // Sincronia relógio/celular -> painel, e o aviso no computador
       paths.forEach(function (pa, i) {
-        var t = clamp((p - 0.9 - i * 0.008) / 0.045, 0, 1);
+        var t = clamp((p - SYNC - i * 0.008) / 0.045, 0, 1);
         pa.style.strokeDashoffset = (lens[i] * (1 - ease(t))).toFixed(1);
-        pa.style.opacity = (t > 0 ? 1 - clamp((p - 0.975) / 0.02, 0, 1) * 0.6 : 0).toFixed(3);
+        pa.style.opacity = (t > 0 ? 1 - clamp((p - SYNC - 0.07) / 0.03, 0, 1) * 0.6 : 0).toFixed(3);
         var dot = dots[i];
         if (dot) {
           var pt = pa.getPointAtLength(lens[i] * ease(t));
@@ -219,7 +224,7 @@
         }
       });
       if (toast) {
-        var q = track([[0.935, 0], [0.965, 1]], p);
+        var q = track(TOAST, p);
         toast.style.opacity = q.toFixed(3);
         toast.style.transform = "translate3d(" + ((1 - q) * 60).toFixed(1) + "px,0,0) scale(" + (0.96 + q * 0.04).toFixed(3) + ")";
       }
@@ -258,7 +263,6 @@
     window.addEventListener("load", function () { medir(); lerAlvo(); atual = alvo; pintar(atual); });
 
     // Barra de capítulos: leva até o começo de cada capítulo.
-    var ALVO_CAP = [0.24, 0.5, 0.75, 0.97];
     steps.forEach(function (b, i) {
       b.addEventListener("click", function () {
         window.scrollTo({ top: topo + ALVO_CAP[i] * curso, behavior: "smooth" });

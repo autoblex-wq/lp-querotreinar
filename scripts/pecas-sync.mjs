@@ -38,7 +38,6 @@ const TELAS = [
   { ref: "personal-ajuda@computador", nome: "p-ajuda", largura: 1600 },
   // App do aluno (celular, 1170x2532)
   { ref: "aluno-painel@celular", nome: "a-painel", largura: 600 },
-  { ref: "aluno-treino-do-dia@celular", nome: "a-treino-do-dia", largura: 600 },
   { ref: "aluno-execucao@celular", nome: "a-execucao", largura: 600 },
   { ref: "aluno-progresso@celular", nome: "a-progresso", largura: 600 },
   { ref: "aluno-evolucao@celular", nome: "a-evolucao", largura: 600 },

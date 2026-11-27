@@ -84,7 +84,7 @@
 /* ---------- Herói ---------- */
 .ob { position: relative; background: var(--ink); }
 .ob-stage { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; }
-.ob.is-on { height: 560vh; }
+.ob.is-on { height: 430vh; }
 .ob.is-on .ob-stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 0; }
 
 .ob-glow {
@@ -164,7 +164,8 @@
   flex: 0 0 auto; display: grid; place-items: center; border-radius: 6px;
   background: #22c55e; color: #052611; font-weight: 800;
 }
-.ob-banner__ico { width: 22px; height: 22px; font-size: 11px; }
+.ob-banner__ico { width: 22px; height: 22px; overflow: hidden; background: none; }
+.ob-banner__ico img, .ob-toast__av img { width: 100%; height: 100%; display: block; }
 .ob-banner b, .ob-toast b { display: block; font-weight: 700; }
 .ob-banner span, .ob-toast span { display: block; color: #c9cbc2; }
 .ob-banner small { margin-left: auto; align-self: flex-start; color: #9a9c93; font-size: 7.4px; }
@@ -180,8 +181,13 @@
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
   color: #f3f1ea; font-size: 14px; line-height: 1.3; opacity: 0;
 }
-.ob-toast__ico { width: 38px; height: 38px; border-radius: 50%; }
-.ob-toast__ico svg { width: 20px; height: 20px; fill: none; stroke: #052611; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.ob-toast__av { position: relative; flex: 0 0 auto; width: 42px; height: 42px; }
+.ob-toast__av img { border-radius: 50%; box-shadow: 0 0 0 2px rgba(166, 190, 124, 0.6); }
+.ob-toast__av i {
+  position: absolute; right: -3px; bottom: -3px; display: grid; place-items: center;
+  width: 19px; height: 19px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 2px #12150f;
+}
+.ob-toast__av svg { width: 11px; height: 11px; fill: none; stroke: #052611; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
 .ob-toast small { margin-left: auto; align-self: flex-start; color: #9a9c93; font-size: 11px; }
 
 /* Barra de progresso dos capítulos (estilo stories) */
@@ -201,7 +207,7 @@
 .ob-steps i::after { content: ""; position: absolute; inset: 0; transform-origin: left; transform: scaleX(var(--f, 0)); background: var(--olive); }
 
 @media (max-width: 860px) {
-  .ob.is-on { height: 520vh; }
+  .ob.is-on { height: 400vh; }
   .ob-rig { transform: translate(-50%, -50%) scale(0.38); }
   .ob-grid {
     width: 100%; grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 0;

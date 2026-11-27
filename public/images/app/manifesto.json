@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-11-27T22:54:33.036Z",
+  "geradoEm": "2026-11-27T23:24:08.969Z",
   "telas": {
     "p-inicio": {
       "ref": "personal-painel@computador",
@@ -78,14 +78,6 @@
       "titulo": "Painel inicial do aluno",
       "atualizadaEm": "2026-11-27T20:31:58.059Z",
       "arquivo": "a-painel.webp",
-      "largura": 600,
-      "altura": 1298
-    },
-    "a-treino-do-dia": {
-      "ref": "aluno-treino-do-dia@celular",
-      "titulo": "Treino do dia",
-      "atualizadaEm": "2026-11-22T06:52:45.894Z",
-      "arquivo": "a-treino-do-dia.webp",
       "largura": 600,
       "altura": 1298
     },
