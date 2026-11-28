@@ -83,7 +83,15 @@
       if (focus) tab.focus();
     }
     tabs.forEach(function (t, i) {
-      t.addEventListener("click", function () { select(t, false); });
+      t.addEventListener("click", function () {
+        select(t, false);
+        // Aba de vídeo: o clique já é o "play".
+        if (t.hasAttribute("data-play")) {
+          var pv = document.getElementById(t.getAttribute("aria-controls"));
+          var vid = pv && pv.querySelector("video");
+          if (vid) { var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); }
+        }
+      });
       t.addEventListener("keydown", function (e) {
         var next = vertical ? "ArrowDown" : "ArrowRight", prev = vertical ? "ArrowUp" : "ArrowLeft";
         var n = null;
@@ -94,6 +102,52 @@
         if (n) { e.preventDefault(); select(n, true); }
       });
     });
+  });
+
+  // Botões que levam a uma aba (ex.: "ver em vídeo" sobre a foto).
+  Array.prototype.forEach.call(document.querySelectorAll("[data-goto]"), function (b) {
+    b.addEventListener("click", function () {
+      var t = document.getElementById(b.getAttribute("data-goto"));
+      if (t) t.click();
+    });
+  });
+
+  // Trilho de telas: bolinhas de paginação quando ele desliza (celular/tablet).
+  Array.prototype.forEach.call(document.querySelectorAll(".qt-rail"), function (rail) {
+    var lis = Array.prototype.slice.call(rail.children);
+    if (lis.length < 2) return;
+    var dots = document.createElement("div");
+    dots.className = "qt-dots";
+    dots.setAttribute("aria-hidden", "true");
+    var btns = lis.map(function (li) {
+      var d = document.createElement("button");
+      d.type = "button"; d.tabIndex = -1;
+      d.addEventListener("click", function () {
+        rail.scrollTo({ left: li.offsetLeft - lis[0].offsetLeft, behavior: "smooth" });
+      });
+      dots.appendChild(d);
+      return d;
+    });
+    rail.parentNode.insertBefore(dots, rail.nextSibling);
+    var busy = false;
+    function paintDots() {
+      busy = false;
+      var max = rail.scrollWidth - rail.clientWidth;
+      dots.hidden = max < 8;
+      if (max < 8) return;
+      var on = 0, best = Infinity, x = rail.scrollLeft;
+      if (x >= max - 4) on = lis.length - 1;
+      else lis.forEach(function (li, i) {
+        var dx = Math.abs(li.offsetLeft - lis[0].offsetLeft - x);
+        if (dx < best) { best = dx; on = i; }
+      });
+      btns.forEach(function (d, i) { d.classList.toggle("is-on", i === on); });
+    }
+    rail.addEventListener("scroll", function () {
+      if (!busy) { busy = true; requestAnimationFrame(paintDots); }
+    }, { passive: true });
+    window.addEventListener("resize", paintDots);
+    paintDots();
   });
 
   // Um vídeo de cada vez na página inteira.

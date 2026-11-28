@@ -346,3 +346,44 @@ a { color: var(--musgo); }
 .qt-final__ok li { position: relative; padding-left: 22px; font-size: 14.5px; color: #d8d4c6; }
 .qt-final__ok li::before { content: ""; position: absolute; left: 0; top: 50%; width: 12px; height: 7px; margin-top: -6px; border-left: 2px solid #b9d08a; border-bottom: 2px solid #b9d08a; transform: rotate(-45deg); }
 @media (max-width: 760px) { .qt-final__ok { flex-direction: column; align-items: center; gap: 8px; } }
+
+/* ---------- Sua marca: foto aproximada + vídeo, trocados por um seletor ---------- */
+.qt-marca__media { padding: 0; }
+@media (min-width: 981px) { .qt-marca { grid-template-columns: 0.72fr 1.45fr; } }
+.qt-seg { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 14px; border-radius: 999px; background: rgba(63, 84, 32, 0.09); border: 1px solid var(--ln); }
+.qt-seg button { display: inline-flex; align-items: center; gap: 7px; padding: 8px 18px; border: 0; border-radius: 999px; background: transparent; color: var(--t-2); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease; }
+.qt-seg button:hover { color: var(--t); }
+.qt-seg button[aria-selected="true"] { background: var(--card); color: var(--floresta); box-shadow: 0 2px 8px rgba(60, 48, 24, 0.14); }
+.qt-seg svg { width: 14px; height: 14px; }
+.qt-seg small, .qt-playchip small { font-size: 12.5px; font-weight: 600; opacity: 0.65; }
+.qt-marca__panel { position: relative; }
+.qt-marca__panel[hidden] { display: none; }
+.qt-marca__panel.is-entering { animation: qt-panel-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.qt-marca__panel video { display: block; width: 100%; height: auto; aspect-ratio: 1680 / 1080; object-fit: cover; background: #000; }
+/* A foto entra inteira e aproxima até a identidade e a prévia da marca. */
+.qt-shot { overflow: hidden; aspect-ratio: 1680 / 1080; }
+.qt-browser .qt-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: right bottom; transform-origin: 100% 100%; transform: scale(1.19); transition: transform 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.35s; }
+.qt-rv .rv:not(.is-in) .qt-shot img { transform: scale(1); }
+.qt-playchip { position: absolute; left: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 9px; padding: 10px 16px 10px 10px; border: 0; border-radius: 999px; background: rgba(247, 242, 232, 0.96); color: var(--floresta); font: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35); transition: transform 0.2s ease, background 0.2s ease; }
+.qt-playchip:hover { transform: translateY(-2px); background: #fff; }
+.qt-playchip svg { width: 30px; height: 30px; padding: 8px; border-radius: 50%; background: var(--musgo); color: #f3f6e9; }
+@media (max-width: 760px) {
+  .qt-shot { aspect-ratio: 4 / 3; }
+  .qt-browser .qt-shot img { transform: scale(2.15); }
+  .qt-playchip { left: 10px; bottom: 10px; font-size: 13.5px; padding: 8px 13px 8px 8px; }
+  .qt-playchip svg { width: 26px; height: 26px; padding: 7px; }
+}
+
+/* ---------- Trilho de telas: paginação e leve destaque ao passar o mouse ---------- */
+.qt-dots { display: flex; justify-content: center; gap: 7px; margin-top: 4px; }
+.qt-dots[hidden] { display: none; }
+.qt-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: rgba(63, 84, 32, 0.22); cursor: pointer; transition: width 0.3s ease, background 0.3s ease; }
+.qt-dots button.is-on { width: 26px; background: var(--musgo); }
+@media (hover: hover) {
+  .qt-rail .qt-phone { transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .qt-rail li:hover .qt-phone { transform: translateY(-8px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qt-browser .qt-shot img, .qt-rail .qt-phone, .qt-dots button { transition: none; }
+  .qt-marca__panel.is-entering { animation: none; }
+}
