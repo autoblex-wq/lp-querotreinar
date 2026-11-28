@@ -272,3 +272,41 @@ a { color: var(--musgo); }
 .qt-split__go::after { content: "→"; margin-left: 6px; }
 .qt-split__card--aluno .qt-split__go { white-space: nowrap; }
 @media (max-width: 480px) { .qt-split__card--aluno .qt-split__go { padding: 10px 15px; font-size: 15px; } }
+
+/* Primeiro quadro da animação: atalho com cara de perfil de aluno */
+.ob-aluno {
+  display: inline-flex; align-items: center; gap: 12px; margin-top: 18px;
+  padding: 9px 14px 9px 9px; border-radius: 18px;
+  background: var(--card); border: 1px solid var(--ln); box-shadow: var(--sombra);
+  color: var(--t); max-width: 100%;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.ob-aluno:hover { color: var(--t); transform: translateY(-2px); box-shadow: var(--sombra-2); border-color: rgba(63, 84, 32, 0.3); }
+.ob-aluno__av { position: relative; flex: 0 0 44px; width: 44px; height: 44px; }
+.ob-aluno__av img { width: 44px; height: 44px; border-radius: 50%; box-shadow: 0 0 0 2px #fff, 0 0 0 4px #8fb35a; }
+.ob-aluno__av i { position: absolute; right: -2px; bottom: -2px; width: 13px; height: 13px; border-radius: 50%; background: #3fa34d; box-shadow: 0 0 0 2.5px #fff; }
+.ob-aluno__t { display: grid; line-height: 1.25; }
+.ob-aluno__t b { font-size: 15.5px; font-weight: 700; }
+.ob-aluno__t span { color: var(--musgo); font-size: 14px; font-weight: 600; }
+.ob-aluno__go {
+  margin-left: 6px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  background: var(--broto); color: var(--musgo); font-weight: 700; transition: transform 0.2s ease, background 0.2s ease;
+}
+.ob-aluno:hover .ob-aluno__go { transform: translateX(3px); background: #d6e4bb; }
+@media (max-width: 860px) {
+  .ob-aluno { margin-top: 12px; padding: 7px 12px 7px 7px; gap: 10px; }
+  .ob-aluno__av, .ob-aluno__av img { width: 36px; height: 36px; flex-basis: 36px; }
+  .ob-aluno__t b { font-size: 14px; }
+  .ob-aluno__t span { font-size: 12.5px; }
+  .ob-aluno__go { width: 28px; height: 28px; }
+}
+
+/* Etiquetas das telas do relógio no tema claro */
+.qt-watch-telas li { border-color: var(--ln-2); color: var(--t-2); background: rgba(255, 253, 248, 0.7); }
+.qt-watch-telas li.is-on { color: #f3f6e9; background: var(--musgo); border-color: var(--musgo); }
+/* Nome do modelo por cima da pulseira */
+.qt-watch figcaption {
+  position: relative; z-index: 2; padding: 4px 11px; border-radius: 999px;
+  background: rgba(255, 253, 248, 0.92); box-shadow: var(--sombra); color: var(--t-2);
+}
+.qt-watch-telas { position: relative; z-index: 2; }

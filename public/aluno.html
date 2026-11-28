@@ -16,7 +16,8 @@ try {
 } catch (e) {}
 </script>
 <link rel="stylesheet" href="assets/lp-v2.css?v=5"/>
-<link rel="stylesheet" href="assets/lp-claro.css?v=3"/>
+<link rel="stylesheet" href="assets/lp-onboarding.css?v=2"/>
+<link rel="stylesheet" href="assets/lp-claro.css?v=5"/>
 <title>Quero Treinar — Área do aluno</title>
 <meta name="description" content="É aluno? Entre no seu app do Quero Treinar: o treino e a dieta que o seu profissional montou, no celular e no relógio. Sem custo para o aluno."/>
 <meta name="theme-color" content="#f7f2e8"/>
@@ -91,6 +92,17 @@ try {
 .al-final small { display: block; margin-top: 18px; color: #a9a597; font-size: 14px; }
 .al-final small a { color: #f2ead6; font-weight: 600; }
 
+/* Destaque do relógio */
+.al-relogio { background: radial-gradient(55% 70% at 75% 50%, rgba(150, 176, 98, 0.3), transparent 70%), var(--paper); }
+.al-relogio__in { display: grid; grid-template-columns: 0.9fr 1.1fr; align-items: center; gap: clamp(28px, 5vw, 64px); }
+.al-relogio__pts { margin-top: 24px; }
+.al-relogio__modelos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.al-relogio__modelos span { padding: 6px 12px; border-radius: 999px; background: var(--card); border: 1px solid var(--ln); color: var(--t-2); font-size: 13.5px; font-weight: 600; }
+.al-relogio__vis { display: grid; justify-items: center; gap: 18px; }
+.al-relogio__vis .qt-watches, .al-relogio__vis .qt-watch-telas { grid-area: auto; grid-column: auto; margin-top: 0; }
+.al-relogio__vis .qt-watches { width: 100%; }
+@media (max-width: 900px) { .al-relogio__in { grid-template-columns: 1fr; } .al-relogio__vis { order: -1; } }
+
 @media (max-width: 900px) {
   .al-hero__in { grid-template-columns: 1fr; }
   .al-visual { min-height: 400px; }
@@ -156,6 +168,75 @@ try {
       <li><h3>Primeira vez? Preencha a anamnese</h3><p>É assim que a sua conta é criada. Já tem conta? É só entrar.</p></li>
       <li><h3>Treine</h3><p>O treino que o seu profissional montou aparece no app — e no relógio também.</p></li>
     </ol>
+  </div>
+</section>
+
+<section class="qt-sec al-relogio" id="relogio" aria-labelledby="al-relogio-t">
+  <div class="qt-wrap al-relogio__in">
+    <div class="al-relogio__copy">
+      <p class="qt-label"><b>Novo</b> No relógio</p>
+      <h2 class="qt-h2" id="al-relogio-t">Treine pelo relógio, <span class="f-hand">sem abrir o app no celular.</span></h2>
+      <p class="qt-lead">Série, carga e descanso no pulso — o celular fica no bolso. No Apple Watch, nem precisa do iPhone por perto.</p>
+      <ul class="qt-check al-relogio__pts">
+        <li>A carga e as repetições de cada série, do jeito que o seu profissional montou</li>
+        <li>Vibra quando o descanso acaba</li>
+        <li>Cardio com GPS e a sua meta da semana</li>
+      </ul>
+      <p class="al-relogio__modelos"><span>Apple Watch</span><span>Android</span><span>Xiaomi</span></p>
+    </div>
+    <div class="al-relogio__vis">
+      <div class="qt-watches" aria-hidden="true">
+        <figure class="qt-watch">
+          <div class="dv-watch dv-watch--round">
+            <i class="dv-watch__band dv-watch__band--t"></i><i class="dv-watch__band dv-watch__band--b"></i>
+            <div class="dv-watch__case"><div class="dv-watch__scr dv-cycle">
+              <img class="is-on" src="images/app/w-android-inicio.webp" alt="" width="480" height="480" loading="lazy" decoding="async"/>
+              <img src="images/app/w-android-serie.webp" alt="" width="480" height="480" loading="lazy" decoding="async"/>
+              <img src="images/app/w-android-descanso.webp" alt="" width="480" height="480" loading="lazy" decoding="async"/>
+              <img src="images/app/w-android-exercicios.webp" alt="" width="480" height="480" loading="lazy" decoding="async"/>
+              <img src="images/app/w-android-cardio.webp" alt="" width="480" height="480" loading="lazy" decoding="async"/>
+            </div></div>
+            <i class="dv-watch__crown"></i><i class="dv-watch__btn"></i>
+          </div>
+          <figcaption>Android</figcaption>
+        </figure>
+        <figure class="qt-watch">
+          <div class="dv-watch">
+            <i class="dv-watch__band dv-watch__band--t"></i><i class="dv-watch__band dv-watch__band--b"></i>
+            <div class="dv-watch__case"><div class="dv-watch__scr dv-cycle">
+              <img class="is-on" src="images/app/w-apple-inicio.webp" alt="" width="474" height="579" loading="lazy" decoding="async"/>
+              <img src="images/app/w-apple-serie.webp" alt="" width="474" height="579" loading="lazy" decoding="async"/>
+              <img src="images/app/w-apple-descanso.webp" alt="" width="474" height="579" loading="lazy" decoding="async"/>
+              <img src="images/app/w-apple-exercicios.webp" alt="" width="474" height="579" loading="lazy" decoding="async"/>
+              <img src="images/app/w-apple-cardio.webp" alt="" width="474" height="579" loading="lazy" decoding="async"/>
+            </div></div>
+            <i class="dv-watch__crown"></i><i class="dv-watch__btn"></i>
+          </div>
+          <figcaption>Apple Watch</figcaption>
+        </figure>
+        <figure class="qt-watch">
+          <div class="dv-watch dv-watch--round dv-watch--xiaomi">
+            <i class="dv-watch__band dv-watch__band--t"></i><i class="dv-watch__band dv-watch__band--b"></i>
+            <div class="dv-watch__case"><div class="dv-watch__scr dv-cycle">
+              <img class="is-on" src="images/app/w-xiaomi-inicio.webp" alt="" width="480" height="480" loading="lazy" decoding="async"/>
+              <img src="images/app/w-xiaomi-serie.webp" alt="" width="480" height="480" loading="lazy" decoding="async"/>
+              <img src="images/app/w-xiaomi-descanso.webp" alt="" width="480" height="480" loading="lazy" decoding="async"/>
+              <img src="images/app/w-xiaomi-exercicios.webp" alt="" width="480" height="480" loading="lazy" decoding="async"/>
+              <img src="images/app/w-xiaomi-cardio.webp" alt="" width="480" height="480" loading="lazy" decoding="async"/>
+            </div></div>
+            <i class="dv-watch__crown"></i><i class="dv-watch__btn"></i>
+          </div>
+          <figcaption>Xiaomi</figcaption>
+        </figure>
+      </div>
+      <ul class="qt-watch-telas" aria-label="Telas do app no relógio">
+        <li>Início</li>
+        <li>Série</li>
+        <li>Descanso</li>
+        <li>Exercícios</li>
+        <li>Cardio</li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -225,5 +306,6 @@ try {
   <p class="qt-foot__copy">© <span id="qt-ano">2026</span> Quero Treinar · Saúde manda em tudo!</p>
 </footer>
 <script>try { document.getElementById("qt-ano").textContent = String(new Date().getFullYear()); } catch (e) {}</script>
+<script src="assets/lp-onboarding.js?v=2" defer></script>
 </body>
 </html>
