@@ -82,8 +82,29 @@
       });
       if (focus) tab.focus();
     }
+    // Avanço automático com barrinha de progresso na aba ativa. Para de vez
+    // quando a pessoa escolhe uma aba ou dá play num vídeo; só pausa quando o
+    // bloco sai da tela ou o mouse/foco está sobre ele.
+    var stopAuto = function () {};
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (list.hasAttribute("data-auto") && !reduced && "IntersectionObserver" in window) {
+      var box = list.parentElement, seen = false, over = false;
+      var sync = function () { list.classList.toggle("is-paused", !seen || over); };
+      list.classList.add("is-auto", "is-paused");
+      stopAuto = function () { list.classList.remove("is-auto"); };
+      list.addEventListener("animationend", function (e) {
+        if (e.animationName !== "qt-tab-prog" || !list.classList.contains("is-auto")) return;
+        var k = tabs.indexOf(e.target);
+        if (k !== -1) select(tabs[(k + 1) % tabs.length], false);
+      });
+      new IntersectionObserver(function (en) { seen = en[0].isIntersecting; sync(); }, { threshold: 0.5 }).observe(box);
+      box.addEventListener("mouseenter", function () { over = true; sync(); });
+      box.addEventListener("mouseleave", function () { over = false; sync(); });
+      box.addEventListener("play", stopAuto, true);
+    }
     tabs.forEach(function (t, i) {
       t.addEventListener("click", function () {
+        stopAuto();
         select(t, false);
         // Aba de vídeo: o clique já é o "play".
         if (t.hasAttribute("data-play")) {
@@ -99,7 +120,7 @@
         else if (e.key === prev) n = tabs[(i - 1 + tabs.length) % tabs.length];
         else if (e.key === "Home") n = tabs[0];
         else if (e.key === "End") n = tabs[tabs.length - 1];
-        if (n) { e.preventDefault(); select(n, true); }
+        if (n) { e.preventDefault(); stopAuto(); select(n, true); }
       });
     });
   });
