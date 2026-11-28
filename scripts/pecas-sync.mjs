@@ -141,12 +141,39 @@ for (const modelo of RELOGIOS) {
   const porId = Object.fromEntries(pecas.map((x) => [x.id, x]));
   const desce = (x, raiz) => { for (let p = x; p; p = porId[p.pai]) if (p.pai === raiz) return true; return false; };
   manifesto.relogio[modelo] = {};
+  /* A tela pura nem sempre vem separada em todos os estados. Quando vem em
+     algum, guarda onde ela fica dentro do relógio (a moldura é a mesma nos
+     cinco estados) para recortar os outros no mesmo lugar. Usa a mais
+     interna (a menor), que é a tela sem aro. */
+  const telaDe = (rel) => pecas.filter((x) => /^Tela/.test(x.nome || "") && desce(x, rel.id))
+    .sort((a, b) => a.largura - b.largura)[0];
+  let molde = null;
+  for (const chave of Object.keys(TELAS_RELOGIO)) {
+    const rel = porId[`relogio-${modelo}.${chave}`];
+    const t = rel && telaDe(rel);
+    if (t && t.caixa && rel.caixa) {
+      const k = rel.largura / rel.caixa.w; // px por px CSS na peça
+      molde = {
+        left: Math.round((t.caixa.x - rel.caixa.x) * k), top: Math.round((t.caixa.y - rel.caixa.y) * k),
+        width: t.largura, height: t.altura, redondo: Math.abs(t.largura - t.altura) < 4,
+      };
+      break;
+    }
+  }
   for (const [chave, nome] of Object.entries(TELAS_RELOGIO)) {
     const relogio = porId[`relogio-${modelo}.${chave}`];
     if (!relogio) { console.warn(`! peça não encontrada: relogio-${modelo}.${chave}`); continue; }
-    const tela = pecas.find((x) => /^Tela/.test(x.nome || "") && desce(x, relogio.id));
+    const tela = telaDe(relogio);
     let buf = await bytes((tela || relogio).png);
-    if (!tela) buf = await recortarTelaRedonda(buf);
+    if (!tela && molde) {
+      const meta = await sharp(buf).metadata();
+      const w = Math.min(molde.width, meta.width - molde.left), h = Math.min(molde.height, meta.height - molde.top);
+      buf = await sharp(buf).extract({ left: molde.left, top: molde.top, width: w, height: h }).png().toBuffer();
+      if (molde.redondo) {
+        const m = Buffer.from(`<svg width="${w}" height="${h}"><circle cx="${w / 2}" cy="${h / 2}" r="${Math.min(w, h) / 2}"/></svg>`);
+        buf = await sharp(buf).composite([{ input: m, blend: "dest-in" }]).png().toBuffer();
+      }
+    } else if (!tela) buf = await recortarTelaRedonda(buf);
     const arq = `w-${modelo}-${nome}.webp`;
     const info = await sharp(buf)
       .resize({ width: 480, withoutEnlargement: true })

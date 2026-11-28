@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-11-27T23:24:08.969Z",
+  "geradoEm": "2026-11-28T01:11:44.101Z",
   "telas": {
     "p-inicio": {
       "ref": "personal-painel@computador",
@@ -76,7 +76,7 @@
     "a-painel": {
       "ref": "aluno-painel@celular",
       "titulo": "Painel inicial do aluno",
-      "atualizadaEm": "2026-11-27T20:31:58.059Z",
+      "atualizadaEm": "2026-11-28T00:41:58.011Z",
       "arquivo": "a-painel.webp",
       "largura": 600,
       "altura": 1298
@@ -220,14 +220,14 @@
         "arquivo": "w-apple-serie.webp",
         "largura": 474,
         "altura": 579,
-        "recortada": false
+        "recortada": true
       },
       "descanso": {
         "peca": "relogio-apple.descanso",
         "arquivo": "w-apple-descanso.webp",
         "largura": 474,
         "altura": 579,
-        "recortada": false
+        "recortada": true
       },
       "exercicios": {
         "peca": "relogio-apple.lista",
@@ -250,7 +250,7 @@
         "arquivo": "w-android-inicio.webp",
         "largura": 480,
         "altura": 480,
-        "recortada": false
+        "recortada": true
       },
       "serie": {
         "peca": "relogio-android.serie",
@@ -264,21 +264,21 @@
         "arquivo": "w-android-descanso.webp",
         "largura": 480,
         "altura": 480,
-        "recortada": false
+        "recortada": true
       },
       "exercicios": {
         "peca": "relogio-android.lista",
         "arquivo": "w-android-exercicios.webp",
         "largura": 480,
         "altura": 480,
-        "recortada": false
+        "recortada": true
       },
       "cardio": {
         "peca": "relogio-android.cardio",
         "arquivo": "w-android-cardio.webp",
         "largura": 480,
         "altura": 480,
-        "recortada": false
+        "recortada": true
       }
     },
     "xiaomi": {

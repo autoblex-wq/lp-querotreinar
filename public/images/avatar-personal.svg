@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c3e08f"/><stop offset="1" stop-color="#5f8a2e"/></linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a1f"/><stop offset="1" stop-color="#1f150e"/></linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3320"/><stop offset="1" stop-color="#151b0f"/></linearGradient>
+    <clipPath id="c"><rect width="96" height="96" rx="24"/></clipPath>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="96" height="96" fill="url(#bg)"/>
+    <circle cx="20" cy="20" r="26" fill="#fff" opacity=".12"/>
+    <!-- tronco: polo escura com gola -->
+    <path d="M10 98c2-18 18-28 38-28s36 10 38 28z" fill="url(#shirt)"/>
+    <path d="M38 71l10 9 10-9" fill="none" stroke="#a6be7c" stroke-width="3" stroke-linejoin="round"/>
+    <!-- pescoço -->
+    <rect x="40" y="56" width="16" height="17" rx="6" fill="#c98b62"/>
+    <!-- cordão e apito -->
+    <path d="M37 72c2 9 6 14 11 16M59 72c-2 9-6 14-11 16" fill="none" stroke="#d7e6b8" stroke-width="2"/>
+    <rect x="43" y="85" width="10" height="7" rx="3" fill="#e9eef2"/><circle cx="51" cy="88.5" r="2.2" fill="#9aa4ab"/>
+    <!-- orelhas e rosto -->
+    <ellipse cx="31" cy="44" rx="3.5" ry="5" fill="#c98b62"/><ellipse cx="65" cy="44" rx="3.5" ry="5" fill="#c98b62"/>
+    <ellipse cx="48" cy="42" rx="17" ry="19" fill="#dca07a"/>
+    <!-- barba rente -->
+    <path d="M31.5 45c1 11 7 17.5 16.5 17.5S63.5 56 64.5 45c-2.5 5-6 7.5-9 8-2-2.5-4.5-3.5-7.5-3.5s-5.5 1-7.5 3.5c-3-.5-6.5-3-9-8z" fill="url(#hair)" opacity=".88"/>
+    <!-- cabelo curto -->
+    <path d="M30 38c-1-13 8-21 19-21 10 0 18 6 18 18-2-5-6-8-11-8.5-4 3.5-14 4.5-21 2.5-2.5 2-4 5-5 9z" fill="url(#hair)"/>
+    <!-- sobrancelhas, olhos, sorriso -->
+    <path d="M38 37.5h6M52 37.5h6" stroke="#1f150e" stroke-width="2.2" stroke-linecap="round"/>
+    <ellipse cx="41" cy="42.5" rx="1.9" ry="2.2" fill="#1f150e"/><ellipse cx="55" cy="42.5" rx="1.9" ry="2.2" fill="#1f150e"/>
+    <path d="M42.5 53c3.2 2.6 7.8 2.6 11 0" fill="none" stroke="#f6efe6" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+</svg>
