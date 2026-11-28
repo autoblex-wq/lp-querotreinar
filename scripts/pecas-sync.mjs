@@ -47,6 +47,8 @@ const TELAS = [
   { ref: "aluno-post-treino@celular", nome: "a-post-treino", largura: 600 },
   { ref: "aluno-cobrancas@celular", nome: "a-cobrancas", largura: 600 },
   { ref: "aluno-ajuda@celular", nome: "a-ajuda", largura: 600 },
+  { ref: "aluno-enviar-treino@celular", nome: "a-enviar-treino", largura: 600 },
+  { ref: "aluno-desafios@celular", nome: "a-desafios", largura: 600 },
 ];
 
 /* Figurinhas 3D (fundo transparente), pelo nome da peça na página. */

@@ -98,6 +98,8 @@ const OUTRAS = {
   "aluno-post-treino@celular": "a-post-treino",
   "aluno-cobrancas@celular": "a-cobrancas",
   "aluno-ajuda@celular": "a-ajuda",
+  "aluno-enviar-treino@celular": "a-enviar-treino",
+  "aluno-desafios@celular": "a-desafios",
 };
 const { paginas } = await json(`${API}/paginas`);
 for (const p of paginas) {

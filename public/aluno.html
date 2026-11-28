@@ -38,6 +38,7 @@ try {
 .al-hero .qt-actions { align-items: center; }
 .al-free { margin-top: 14px; color: var(--t-3); font-size: 14.5px; }
 .al-free b { color: var(--musgo); }
+.al-free a { color: var(--musgo); font-weight: 600; border-bottom: 1px solid rgba(63, 84, 32, 0.35); }
 .al-stores { margin-top: 22px; }
 .al-stores p { margin-bottom: 10px; color: var(--t-3); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
 
@@ -104,10 +105,61 @@ try {
 .al-relogio__vis .qt-watches { width: 100%; }
 @media (max-width: 900px) { .al-relogio__in { grid-template-columns: 1fr; } .al-relogio__vis { order: -1; } }
 
+/* Seções de função: celular + texto */
+.al-feat { display: grid; grid-template-columns: 0.8fr 1.2fr; align-items: center; gap: clamp(28px, 5vw, 72px); }
+.al-feat--rev { grid-template-columns: 1.2fr 0.8fr; }
+.al-feat__vis { display: flex; justify-content: center; gap: 18px; }
+.al-feat__vis .qt-phone { width: min(270px, 100%); }
+.al-feat__vis--duo .qt-phone { width: min(230px, 48%); }
+.al-feat__vis--duo .qt-phone:last-child { transform: translateY(36px); }
+.al-only {
+  display: inline-block; margin-bottom: 16px; padding: 6px 13px; border-radius: 999px;
+  background: #fbe9c8; color: #7a4f12; border: 1px solid rgba(122, 79, 18, 0.2);
+  font-size: 13px; font-weight: 700; letter-spacing: 0.02em;
+}
+.al-solo { background: radial-gradient(50% 70% at 15% 50%, rgba(232, 196, 120, 0.22), transparent 70%), var(--paper); }
+.al-ways { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+.al-way { display: grid; gap: 6px; padding: 18px; border-radius: 18px; background: var(--card); border: 1px solid var(--ln); box-shadow: var(--sombra); }
+.al-way b { font-size: 16.5px; }
+.al-way span { color: var(--t-2); font-size: 15px; line-height: 1.45; }
+.al-aviso { margin-top: 18px; padding: 12px 16px; border-radius: 14px; background: rgba(255, 253, 248, 0.7); border-left: 3px solid #c99a3e; color: var(--t-2); font-size: 14.5px; }
+.al-aviso b { color: var(--t); }
+.al-list { display: grid; gap: 14px; margin-top: 26px; counter-reset: l; }
+.al-list li { position: relative; display: grid; gap: 4px; padding-left: 48px; }
+.al-list li::before {
+  counter-increment: l; content: counter(l); position: absolute; left: 0; top: 0;
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px;
+  background: var(--musgo); color: #f3f6e9; font-family: var(--slab); font-size: 15px;
+}
+.al-list b { font-size: 17px; }
+.al-list span { color: var(--t-2); font-size: 15.5px; }
+.al-busca {
+  display: flex; align-items: center; gap: 10px; margin-top: 24px; max-width: 420px;
+  padding: 13px 16px; border-radius: 14px; background: var(--card); border: 1px solid var(--ln-2);
+  color: var(--t-3); font-size: 15px; box-shadow: var(--sombra);
+}
+.al-steps--mini { grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px; }
+.al-steps--mini li { padding: 18px; }
+.al-steps--mini li::before { width: 32px; height: 32px; font-size: 15px; border-radius: 10px; }
+.al-steps--mini h3 { margin-top: 12px; font-size: 16.5px; }
+.al-steps--mini p { font-size: 14.5px; }
+@media (max-width: 900px) {
+  .al-feat, .al-feat--rev { grid-template-columns: 1fr; }
+  .al-feat--rev .al-feat__vis { order: -1; }
+  .al-feat__vis .qt-phone { width: min(230px, 62%); }
+  .al-feat__vis--duo .qt-phone { width: min(190px, 46%); }
+}
+@media (max-width: 520px) {
+  .al-ways { grid-template-columns: 1fr; }
+  .al-steps--mini li { padding: 14px; }
+  .al-steps--mini h3 { font-size: 15px; margin-top: 10px; }
+  .al-steps--mini p { font-size: 13.5px; }
+}
+
 @media (max-width: 900px) {
   .al-hero__in { grid-template-columns: 1fr; }
   .al-visual { min-height: 400px; }
-  .al-steps, .al-videos { grid-template-columns: 1fr; }
+  .al-steps:not(.al-steps--mini), .al-videos { grid-template-columns: 1fr; }
 }
 @media (max-width: 520px) {
   .al-top__pro { font-size: 13px; }
@@ -139,11 +191,11 @@ try {
     <div>
       <p class="qt-eyebrow">Área do aluno</p>
       <h1 id="al-titulo">Seu treino e sua dieta, <span class="f-hand">no seu bolso.</span></h1>
-      <p class="al-hero__lead">Do jeito que o seu profissional montou pra você — no celular e até no relógio.</p>
+      <p class="al-hero__lead">Com o treino do seu profissional — ou com o seu, se você treina por conta própria. No celular e até no relógio.</p>
       <div class="qt-actions">
         <a class="qt-btn qt-btn--bone qt-btn--lg" href="https://querotreinar.com" target="_blank" rel="noopener noreferrer" data-cta="aluno-hero">Entrar no meu app <span aria-hidden="true">→</span></a>
       </div>
-      <p class="al-free"><b>Sem custo para o aluno.</b> Quem contrata o app é o seu profissional.</p>
+      <p class="al-free"><b>Tem profissional no app?</b> O acesso vem com ele, sem custo pra você. <a href="#sem-profissional">Não tem? Veja aqui →</a></p>
       <div class="al-stores">
         <p>Baixe o app</p>
         <div class="qt-stores" role="group" aria-label="Baixar o app">
@@ -167,8 +219,25 @@ try {
     <ol class="al-steps">
       <li><h3>Baixe o app</h3><p>iPhone ou Android — ou entre pelo navegador.</p></li>
       <li><h3>Primeira vez? Preencha a anamnese</h3><p>É assim que a sua conta é criada. Já tem conta? É só entrar.</p></li>
-      <li><h3>Treine</h3><p>O treino que o seu profissional montou aparece no app — e no relógio também.</p></li>
+      <li><h3>Treine</h3><p>Com o treino do seu profissional ou com o seu — no app e no relógio também.</p></li>
     </ol>
+  </div>
+</section>
+
+<!-- Opcional: para quem não tem profissional no app -->
+<section class="qt-sec qt-sec--ink al-solo" id="sem-profissional" aria-labelledby="al-solo-t">
+  <div class="qt-wrap al-feat">
+    <div class="al-feat__vis"><figure class="qt-phone"><img src="images/app/a-enviar-treino.webp?v=3" alt="Tela Enviar Treino: upload de PDF ou escrever o treino" width="600" height="1298" loading="lazy" decoding="async"/></figure></div>
+    <div class="al-feat__copy">
+      <p class="al-only">Opcional · só para quem não tem um profissional no app</p>
+      <h2 class="qt-h2" id="al-solo-t">Sem profissional? <span class="f-hand">Sem problema.</span></h2>
+      <p class="qt-lead">Traga o seu treino e use o app do mesmo jeito: player, progresso, amigos e relógio.</p>
+      <div class="al-ways">
+        <div class="al-way"><b>📄 Envie um PDF</b><span>O treino de um profissional antigo. A IA lê e monta no app.</span></div>
+        <div class="al-way"><b>✍️ Escreva o treino</b><span>Descreva do seu jeito em texto e a IA organiza os exercícios.</span></div>
+      </div>
+      <p class="al-aviso"><b>Importante:</b> o treino que você envia é de sua responsabilidade. Na dúvida, procure um profissional de educação física.</p>
+    </div>
   </div>
 </section>
 
@@ -254,6 +323,42 @@ try {
     <li><figure class="qt-phone"><img src="images/app/a-correcao.webp?v=3" alt="Correção de movimento: envio de vídeo do exercício" width="600" height="1298" loading="lazy" decoding="async"/></figure><h3>Correção</h3><p>Envie o vídeo, receba a nota.</p></li>
     <li><figure class="qt-phone"><img src="images/app/a-cardio.webp?v=3" alt="Cardio com tempo, calorias e percurso por GPS" width="600" height="1298" loading="lazy" decoding="async"/></figure><h3>Cardio com GPS</h3><p>Distância, ritmo e trajeto.</p></li>
   </ul>
+</section>
+
+<!-- Amigos: adicionar, feed e desafios -->
+<section class="qt-sec qt-sec--ink2" id="amigos" aria-labelledby="al-amigos-t">
+  <div class="qt-wrap al-feat al-feat--rev">
+    <div class="al-feat__copy">
+      <p class="qt-label"><b>Amigos</b> Treinar junto</p>
+      <h2 class="qt-h2" id="al-amigos-t">Monte o seu <span class="f-hand">esquadrão de treino.</span></h2>
+      <ol class="al-list">
+        <li><b>Adicione amigos</b><span>Pelo nome ou pelo código do perfil (ex.: U7357). O pedido chega pra eles aceitarem.</span></li>
+        <li><b>Poste, curta e comente</b><span>Compartilhe o seu treino no feed dos amigos e acompanhe o deles.</span></li>
+        <li><b>Desafie quem você quiser</b><span>Crie um desafio por pontos ou entre com um código, e acompanhe o ranking até o fim.</span></li>
+      </ol>
+      <div class="al-busca" aria-hidden="true"><span>🔍</span>Nome do amigo ou código (ex.: U7357)</div>
+    </div>
+    <div class="al-feat__vis al-feat__vis--duo"><figure class="qt-phone"><img src="images/app/a-desafios.webp?v=3" alt="Desafio entre amigos: criar desafio ou entrar com código" width="600" height="1298" loading="lazy" decoding="async"/></figure><figure class="qt-phone"><img src="images/app/a-desafio.webp?v=3" alt="Detalhes do desafio com ranking entre os participantes" width="600" height="1298" loading="lazy" decoding="async"/></figure></div>
+  </div>
+</section>
+
+<!-- Post de treino: como funciona -->
+<section class="qt-sec qt-sec--ink" id="post-treino" aria-labelledby="al-post-t">
+  <div class="qt-wrap al-feat">
+    <div class="al-feat__vis"><figure class="qt-phone"><img src="images/app/a-post-treino.webp?v=3" alt="Post de treino: escolha do treino, variáveis, foto e mensagem" width="600" height="1298" loading="lazy" decoding="async"/></figure></div>
+    <div class="al-feat__copy">
+      <p class="qt-label"><b>Post</b> Post de treino</p>
+      <h2 class="qt-h2" id="al-post-t">Treinou? <span class="f-hand">Mostra pra geral.</span></h2>
+      <p class="qt-lead">O app monta um story pronto com os números do seu treino. É assim:</p>
+      <ol class="al-steps al-steps--mini">
+        <li><h3>Escolha o treino ou cardio</h3><p>Direto do seu histórico.</p></li>
+        <li><h3>Escolha os números</h3><p>Tempo, exercícios, volume em kg.</p></li>
+        <li><h3>Coloque a foto</h3><p>Da galeria ou na hora. Em pé (9:16) fica melhor.</p></li>
+        <li><h3>Escreva e poste</h3><p>Ajuste fonte e filtro, salve a imagem e abra o Instagram.</p></li>
+      </ol>
+      <p class="al-free">Prefere só o selo? Tem a <b>figurinha transparente</b> pra colar no seu story.</p>
+    </div>
+  </div>
 </section>
 
 <section class="qt-sec qt-sec--ink2" aria-labelledby="al-videos">

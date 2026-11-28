@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-11-28T01:11:44.101Z",
+  "geradoEm": "2026-11-28T01:29:13.626Z",
   "telas": {
     "p-inicio": {
       "ref": "personal-painel@computador",
@@ -150,6 +150,22 @@
       "titulo": "\"Ajuda & instruções\" do aluno",
       "atualizadaEm": "2026-11-22T06:34:28.293Z",
       "arquivo": "a-ajuda.webp",
+      "largura": 600,
+      "altura": 1298
+    },
+    "a-enviar-treino": {
+      "ref": "aluno-enviar-treino@celular",
+      "titulo": "\"Enviar Treino para IA\" (aluno sem personal)",
+      "atualizadaEm": "2026-11-22T06:40:41.694Z",
+      "arquivo": "a-enviar-treino.webp",
+      "largura": 600,
+      "altura": 1298
+    },
+    "a-desafios": {
+      "ref": "aluno-desafios@celular",
+      "titulo": "Desafio entre Amigos",
+      "atualizadaEm": "2026-11-22T06:39:55.843Z",
+      "arquivo": "a-desafios.webp",
       "largura": 600,
       "altura": 1298
     }
