@@ -110,3 +110,41 @@ for (const p of paginas) {
   await salvar(await sharp(foto).composite([{ input: personal, left: LOGO.left, top: LOGO.top }]).png().toBuffer(), nome);
 }
 console.log("\nOK — telas do aluno ajustadas.");
+
+/* ---------- 4: Post de treino — o resultado (story e vídeo do cardio) ---------- */
+// Prévia 9:16 do story do treino, com o desenho do personal no lugar da logo
+const post = await json(`${API}/paginas/${encodeURIComponent("aluno-post-treino@celular")}`);
+const prev = post.pecas.find((p) => p.id === "aluno-post-treino.preview");
+if (prev) {
+  const buf = await bytes(prev.png);
+  const { data, info } = await sharp(buf).raw().toBuffer({ resolveWithObject: true });
+  // acha o quadrado verde da logo (metade de baixo da prévia)
+  let x0 = info.width, y0 = info.height, x1 = 0, y1 = 0;
+  for (let y = Math.floor(info.height * 0.55); y < info.height * 0.85; y++) {
+    for (let x = Math.floor(info.width * 0.3); x < info.width * 0.7; x++) {
+      const i = (y * info.width + x) * info.channels;
+      const r = data[i], g = data[i + 1], b = data[i + 2];
+      if (g > 150 && g > r * 1.6 && g > b * 1.4) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    }
+  }
+  let saida = buf;
+  if (x1 > x0) {
+    const lado = Math.max(x1 - x0, y1 - y0) + 4;
+    const av = await sharp(AV_PERSONAL, { density: 600 }).resize(lado, lado).png().toBuffer();
+    saida = await sharp(buf).composite([{ input: av, left: x0 - 2, top: y0 - 2 }]).png().toBuffer();
+  }
+  const info2 = await sharp(saida).resize({ width: 540 }).webp({ quality: 82 }).toFile(path.join(destino, "a-post-story.webp"));
+  console.log("tela  a-post-story.webp".padEnd(30), `${info2.width}x${info2.height}`);
+}
+// Quadros do vídeo do cardio (maquete 3D do percurso)
+const maq = await json(`${API}/paginas/${encodeURIComponent("maquete-cardio@celular")}`).catch(() => null);
+if (maq) {
+  const QUADROS = { "maquete-cardio.largada": "a-cardio-largada", "maquete-cardio.cidade": "a-cardio-cidade", "maquete-cardio.chegada": "a-cardio-chegada" };
+  for (const [quadro, nome] of Object.entries(QUADROS)) {
+    const pai = maq.pecas.find((p) => p.id === quadro);
+    const foto = pai && maq.pecas.find((p) => p.tipo === "foto" && (p.pai === pai.id || maq.pecas.some((c) => c.id === p.pai && c.pai === pai.id)));
+    if (!foto) { console.log(`—     ${nome} não encontrado`); continue; }
+    const i = await sharp(await bytes(foto.png)).resize({ width: 420 }).webp({ quality: 82 }).toFile(path.join(destino, `${nome}.webp`));
+    console.log(`tela  ${nome}.webp`.padEnd(30), `${i.width}x${i.height}`);
+  }
+}

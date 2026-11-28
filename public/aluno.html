@@ -156,6 +156,20 @@ try {
   .al-steps--mini p { font-size: 13.5px; }
 }
 
+/* Post de treino: story do treino + vídeo do cardio */
+.al-post { align-items: flex-start; }
+.al-story { margin: 0; display: grid; justify-items: center; gap: 12px; width: min(240px, 47%); }
+.al-story figcaption { padding: 4px 12px; border-radius: 999px; background: var(--card); border: 1px solid var(--ln); color: var(--t-2); font-size: 13px; font-weight: 600; }
+.al-story:last-child { margin-top: 40px; }
+.al-feat__vis .al-story .al-story__ph { width: 100%; transform: none; }
+.al-story__ph img { aspect-ratio: 9 / 16; object-fit: cover; }
+.al-reel { position: relative; }
+.al-reel img + img { position: absolute; inset: 7px; width: calc(100% - 14px); height: calc(100% - 14px); opacity: 0; }
+.al-reel img:nth-child(2) { animation: al-reel 7.5s infinite 2.5s; }
+.al-reel img:nth-child(3) { animation: al-reel 7.5s infinite 5s; }
+@keyframes al-reel { 0% { opacity: 0; } 6%, 33% { opacity: 1; } 40%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .al-reel img + img { animation: none; } }
+
 @media (max-width: 900px) {
   .al-hero__in { grid-template-columns: 1fr; }
   .al-visual { min-height: 400px; }
@@ -345,7 +359,14 @@ try {
 <!-- Post de treino: como funciona -->
 <section class="qt-sec qt-sec--ink" id="post-treino" aria-labelledby="al-post-t">
   <div class="qt-wrap al-feat">
-    <div class="al-feat__vis"><figure class="qt-phone"><img src="images/app/a-post-treino.webp?v=3" alt="Post de treino: escolha do treino, variáveis, foto e mensagem" width="600" height="1298" loading="lazy" decoding="async"/></figure></div>
+    <div class="al-feat__vis al-feat__vis--duo al-post">
+      <figure class="al-story"><figcaption>Treino</figcaption><div class="qt-phone al-story__ph"><img src="images/app/a-post-story.webp?v=1" alt="Story pronto: Treino concluído, 42min de treino, 5 exercícios, 18 séries" width="540" height="960" loading="lazy" decoding="async"/></div></figure>
+      <figure class="al-story"><figcaption>Cardio · vídeo</figcaption><div class="qt-phone al-story__ph al-reel">
+        <img src="images/app/a-cardio-largada.webp?v=1" alt="Vídeo do cardio: largada da corrida na maquete 3D" width="420" height="773" loading="lazy" decoding="async"/>
+        <img src="images/app/a-cardio-cidade.webp?v=1" alt="" width="420" height="773" loading="lazy" decoding="async"/>
+        <img src="images/app/a-cardio-chegada.webp?v=1" alt="" width="420" height="773" loading="lazy" decoding="async"/>
+      </div></figure>
+    </div>
     <div class="al-feat__copy">
       <p class="qt-label"><b>Post</b> Post de treino</p>
       <h2 class="qt-h2" id="al-post-t">Treinou? <span class="f-hand">Mostra pra geral.</span></h2>
@@ -356,7 +377,7 @@ try {
         <li><h3>Coloque a foto</h3><p>Da galeria ou na hora. Em pé (9:16) fica melhor.</p></li>
         <li><h3>Escreva e poste</h3><p>Ajuste fonte e filtro, salve a imagem e abra o Instagram.</p></li>
       </ol>
-      <p class="al-free">Prefere só o selo? Tem a <b>figurinha transparente</b> pra colar no seu story.</p>
+      <p class="al-free"><b>Fez cardio?</b> Vira um vídeo com o seu percurso em 3D, da largada à chegada, com tempo, distância e pace. Prefere só o selo? Tem a <b>figurinha transparente</b> pra colar no seu story.</p>
     </div>
   </div>
 </section>
