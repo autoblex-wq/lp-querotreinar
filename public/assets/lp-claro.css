@@ -1,0 +1,274 @@
+/* LP Quero Treinar — tema claro e acolhedor (nov/2026).
+   Carregado por ÚLTIMO, por cima de lp-v2.css e lp-onboarding.css.
+   Papel creme, cards brancos quentes, texto grafite e verde-musgo como cor
+   de ação. Os aparelhos (notebook, celular, relógio) continuam escuros: as
+   telas do app são escuras e se destacam sobre o creme. O convite final é
+   o único bloco escuro, em verde-floresta, para fechar a página. */
+
+:root {
+  --paper: #f7f2e8;
+  --paper-2: #efe7d7;
+  --card: #fffdf8;
+  --t: #1f2117;
+  --t-2: #4c4f43;
+  --t-3: #75776a;
+  --ln: rgba(31, 33, 23, 0.11);
+  --ln-2: rgba(31, 33, 23, 0.2);
+  --musgo: #3f5420;
+  --musgo-2: #4d6627;
+  --oliva: #5f7a2c;
+  --broto: #e4ecd2;
+  --floresta: #1d2713;
+  --sombra: 0 1px 2px rgba(60, 48, 24, 0.06), 0 12px 32px rgba(60, 48, 24, 0.08);
+  --sombra-2: 0 2px 4px rgba(60, 48, 24, 0.06), 0 30px 60px rgba(60, 48, 24, 0.14);
+}
+
+html { color-scheme: light; }
+body { background: var(--paper); color: var(--t); }
+.f-hand { color: var(--oliva); }
+a { color: var(--musgo); }
+:focus-visible { outline-color: var(--musgo); }
+
+/* ---------- Botões ---------- */
+.qt-btn--bone {
+  background: var(--musgo); color: #fbf8f0;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.15) inset, 0 10px 24px rgba(63, 84, 32, 0.25);
+}
+.qt-btn--bone:hover {
+  background: var(--musgo-2); color: #fff;
+  box-shadow: 0 14px 30px rgba(63, 84, 32, 0.3), 0 0 0 4px rgba(95, 122, 44, 0.16);
+}
+.qt-btn--ghost { background: var(--card); border-color: var(--ln-2); color: var(--t); box-shadow: var(--sombra); }
+.qt-btn--ghost:hover { background: #fff; border-color: rgba(31, 33, 23, 0.35); color: var(--t); }
+.qt-btn--moss { background: var(--musgo); color: #fbf8f0; }
+.qt-link { color: var(--musgo); border-color: rgba(63, 84, 32, 0.35); }
+.qt-link:hover { color: var(--t); border-color: var(--t); }
+
+/* ---------- Cabeçalho ---------- */
+.qt-top.is-solid {
+  background: rgba(247, 242, 232, 0.88);
+  border-color: var(--ln);
+}
+.qt-top__nav a { color: var(--t-2); }
+.qt-top__nav a:hover, .qt-top__nav a.is-on { color: var(--t); background: rgba(31, 33, 23, 0.06); }
+/* "Sou aluno" em destaque: pílula verde-clara, fácil de achar */
+.qt-top__aluno {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 14px; border-radius: 999px;
+  background: var(--broto); color: var(--musgo); font-weight: 600; font-size: 14px;
+  border: 1px solid rgba(63, 84, 32, 0.18);
+}
+.qt-top__aluno::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #3fa34d; box-shadow: 0 0 0 3px rgba(63, 163, 77, 0.2); }
+.qt-top__aluno:hover { background: #d9e5c0; color: var(--musgo); }
+@media (max-width: 520px) { .qt-top__aluno { padding: 7px 11px; font-size: 13px; } }
+
+/* ---------- Herói animado ---------- */
+.ob { background: var(--paper); }
+.ob-glow { background: radial-gradient(closest-side, rgba(150, 176, 98, 0.32), rgba(228, 236, 210, 0.55) 50%, transparent 75%); }
+.ob-stage::after { opacity: 0.35; background-image: radial-gradient(rgba(120, 100, 60, 0.18) 0.6px, transparent 0.7px); background-size: 4px 4px; }
+.qt-eyebrow { background: var(--card); border-color: var(--ln-2); color: var(--t-2); box-shadow: var(--sombra); }
+.qt-eyebrow::before { background: #3fa34d; box-shadow: 0 0 0 4px rgba(63, 163, 77, 0.18); }
+.qt-hero__title .f-hand { color: var(--oliva); }
+.qt-hero__lead, .ob-p { color: var(--t-2); }
+.qt-proof { color: var(--t-2); }
+.qt-proof svg { stroke: var(--oliva); }
+.ob-kick { color: var(--oliva); }
+.ob-kick b { border-color: rgba(63, 84, 32, 0.3); color: var(--musgo); background: var(--card); }
+.ob-floor { opacity: 0.45; }
+.ob-steps button { color: var(--t-3); }
+.ob-steps button:hover, .ob-steps button.is-on { color: var(--t); }
+.ob-steps i { background: rgba(31, 33, 23, 0.12); }
+.ob-steps i::after { background: var(--musgo); }
+.ob-sync circle { fill: #fff; }
+
+/* ---------- Atalho logo depois da animação: profissional x aluno ---------- */
+.qt-split { padding: clamp(28px, 5vw, 56px) 0 clamp(8px, 2vw, 16px); background: var(--paper); }
+.qt-split__in { display: grid; grid-template-columns: 1fr 1.15fr; gap: 16px; }
+.qt-split__card {
+  position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 8px;
+  min-height: 210px; padding: clamp(24px, 3vw, 34px); border-radius: 24px;
+  color: var(--t); border: 1px solid var(--ln); background: var(--card); box-shadow: var(--sombra);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.qt-split__card:hover { color: var(--t); transform: translateY(-3px); box-shadow: var(--sombra-2); }
+.qt-split__tag {
+  align-self: flex-start; padding: 5px 12px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  background: rgba(31, 33, 23, 0.06); color: var(--t-2);
+}
+.qt-split__card b { margin-top: 8px; font-family: var(--slab); font-weight: 400; font-size: clamp(1.35rem, 2.2vw, 1.75rem); line-height: 1.12; max-width: 15em; }
+.qt-split__card > span:not(.qt-split__tag):not(.qt-split__go) { color: var(--t-2); font-size: 16px; max-width: 26em; }
+.qt-split__go {
+  margin-top: auto; padding-top: 14px; align-self: flex-start;
+  font-weight: 700; color: var(--musgo);
+}
+.qt-split__go::after { content: " →"; display: inline-block; transition: transform 0.2s ease; }
+.qt-split__card:hover .qt-split__go::after { transform: translateX(4px); }
+/* Card do aluno: o mais chamativo (verde-claro, celular espiando) */
+.qt-split__card--aluno {
+  padding-right: clamp(150px, 30%, 230px);
+  background: linear-gradient(135deg, #e9f1d6, #d7e5b8);
+  border-color: rgba(63, 84, 32, 0.22);
+}
+.qt-split__card--aluno .qt-split__tag { background: var(--musgo); color: #f3f6e9; }
+.qt-split__card--aluno .qt-split__go {
+  padding: 11px 18px; border-radius: 999px; background: var(--musgo); color: #fbf8f0;
+  box-shadow: 0 10px 22px rgba(63, 84, 32, 0.25);
+}
+.qt-split__peek {
+  position: absolute; right: clamp(16px, 3vw, 34px); top: 26px; width: clamp(118px, 22%, 170px);
+  padding: 5px; border-radius: 26px;
+  background: linear-gradient(145deg, #4a4d45, #15160f 32%, #0a0b09 68%, #33352f);
+  box-shadow: inset 0 0 0 4px #050505, 0 24px 40px rgba(40, 50, 20, 0.28);
+  transform: rotate(6deg);
+  transition: transform 0.3s ease;
+}
+.qt-split__peek img { width: 100%; height: auto; border-radius: 21px; }
+.qt-split__card--aluno:hover .qt-split__peek { transform: rotate(3deg) translateY(-6px); }
+@media (max-width: 860px) {
+  .qt-split__in { grid-template-columns: 1fr; }
+  .qt-split__card--aluno { order: -1; }
+}
+@media (max-width: 480px) {
+  .qt-split__card { min-height: 0; }
+  .qt-split__card--aluno { padding-right: 128px; }
+  .qt-split__peek { width: 104px; right: 14px; top: 22px; }
+  .qt-split__card b { font-size: 1.25rem; }
+  .qt-split__card > span:not(.qt-split__tag):not(.qt-split__go) { font-size: 14.5px; }
+}
+
+/* ---------- Seções ---------- */
+.qt-sec--ink { background: var(--paper); }
+.qt-sec--ink2 { background: var(--paper-2); border-color: transparent; }
+.qt-sec--bone { background-color: var(--paper-2); background-image: radial-gradient(rgba(31, 33, 23, 0.06) 1px, transparent 1.2px); }
+.qt-label { color: var(--t-3); }
+.qt-label b { background: var(--musgo); color: #f3f6e9; }
+.qt-label::after { background: var(--ln-2); }
+.qt-sec--bone .qt-label b { background: var(--musgo); color: #f3f6e9; }
+.qt-h2 { color: var(--t); }
+.qt-lead, .qt-sec--bone .qt-lead { color: var(--t-2); }
+.qt-lead b { color: var(--t); }
+.qt-note { color: var(--t-3); }
+.qt-check li { color: var(--t-2); }
+.qt-check li::before {
+  background: var(--broto) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233f5420' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4L18 8'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+
+/* 01 · Antes x depois */
+.qt-vs__col--antes { background: rgba(255, 253, 248, 0.6); border-color: rgba(31, 33, 23, 0.22); color: var(--t-2); }
+.qt-vs__col--depois { background: var(--floresta); color: #f1eee4; box-shadow: var(--sombra-2); }
+.qt-vs__col--depois .qt-vs__tag { color: #b9d08a; }
+.qt-vs__col--depois b { color: #c9df9c; }
+.qt-vs__col--depois li::before { background-color: #b9d08a; }
+
+/* 02 · Para quem */
+.qt-quem__card { background: var(--card); border-color: var(--ln); box-shadow: var(--sombra); }
+.qt-quem__card::before { background: radial-gradient(closest-side, rgba(150, 176, 98, 0.22), transparent); }
+.qt-quem__kicker { color: var(--oliva); }
+.qt-quem__card h3 { color: var(--t); }
+.qt-quem__card .qt-check { color: var(--t-2); }
+.qt-juntos-line { color: var(--t-2); }
+.qt-juntos-line b { color: var(--t); }
+
+/* 03 · Tour */
+.qt-tour__tabs button { color: var(--t-2); border-left-color: var(--ln-2); }
+.qt-tour__tabs button:hover { color: var(--t); background: rgba(255, 253, 248, 0.7); }
+.qt-tour__tabs button[aria-selected="true"] {
+  color: var(--t); background: var(--card); box-shadow: var(--sombra);
+  border-color: var(--ln); border-left-color: var(--musgo);
+}
+.qt-tour__tabs span { color: var(--t-2); }
+.qt-tour__m { color: var(--t-2); }
+.qt-browser { box-shadow: var(--sombra-2), 0 0 0 1px rgba(0, 0, 0, 0.25); }
+@media (max-width: 900px) {
+  .qt-tour__tabs button { border-color: var(--ln-2); background: rgba(255, 253, 248, 0.6); }
+}
+
+/* 04 · Marca */
+.qt-sec--marca {
+  background:
+    radial-gradient(55% 70% at 85% 35%, rgba(150, 176, 98, 0.22), transparent 70%),
+    var(--paper);
+}
+
+/* 05 · App do aluno */
+.qt-rail h3 { color: var(--t); }
+.qt-rail p { color: var(--t-2); }
+.qt-phone { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.16), inset 0 0 0 5px #050505, 0 24px 44px rgba(60, 48, 24, 0.22); }
+
+/* 06 · Relógio */
+.qt-sec--watch {
+  background:
+    radial-gradient(50% 60% at 50% 55%, rgba(150, 176, 98, 0.22), transparent 70%),
+    var(--paper-2);
+}
+.qt-watch-card { background: var(--card); border-color: var(--ln); box-shadow: var(--sombra); }
+.qt-watch-card .qt-check { color: var(--t-2); }
+.qt-watch figcaption { color: var(--t-3); }
+
+/* 07 · Recursos */
+.qt-rec { background: var(--ln); border-color: var(--ln); box-shadow: var(--sombra); }
+.qt-rec li { background: var(--card); }
+.qt-rec li:hover { background: #fff; }
+.qt-rec h3 { color: var(--t); }
+.qt-rec p { color: var(--t-2); }
+.qt-panel__copy h3 small, .qt-rec small { background: var(--broto); color: var(--musgo); }
+
+/* 08 · Passos */
+.qt-passos li { background: var(--card); box-shadow: var(--sombra); }
+.qt-passos__n { background: var(--musgo); color: #f3f6e9; }
+.qt-passos li:not(:last-child)::after { background: var(--musgo); color: #f3f6e9; }
+
+/* 09 · Dúvidas */
+.qt-faq__list, .qt-faq details { border-color: var(--ln-2); }
+.qt-faq summary { color: var(--t); }
+.qt-faq summary:hover { color: var(--musgo); }
+.qt-faq summary::after {
+  border-color: var(--ln-2);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233f5420' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E");
+}
+.qt-faq details[open] summary::after { background-color: var(--broto); }
+.qt-faq details p { color: var(--t-2); }
+
+/* Convite final: o único bloco escuro, em verde-floresta */
+.qt-final {
+  background:
+    radial-gradient(70% 90% at 50% 0%, rgba(150, 176, 98, 0.35), transparent 70%),
+    linear-gradient(180deg, #2b3a19, var(--floresta));
+  color: #f4f1e8;
+}
+.qt-final .qt-h2 { color: #f7f4ec; }
+.qt-final .qt-btn--bone { background: #f2ead6; color: var(--floresta); }
+.qt-final .qt-btn--bone:hover { background: #fff; color: var(--floresta); }
+.qt-final .qt-btn--ghost { background: transparent; border-color: rgba(244, 241, 232, 0.35); color: #f4f1e8; box-shadow: none; }
+.qt-final .qt-btn--ghost:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+
+/* Rodapé */
+.qt-foot { background: var(--paper-2); border-color: var(--ln); }
+.qt-foot__brand p { color: var(--t-2); }
+.qt-foot__cols h3 { color: var(--oliva); }
+.qt-foot__cols a { color: var(--t-2); }
+.qt-foot__cols a:hover { color: var(--t); }
+.qt-foot__copy { color: var(--t-3); }
+
+/* Barra fixa do celular e seta */
+@media (max-width: 760px) {
+  .qt-mbar { background: rgba(247, 242, 232, 0.96); border-color: var(--ln); box-shadow: 0 -8px 24px rgba(60, 48, 24, 0.08); }
+  .qt-mbar__wa { border-color: var(--ln-2); color: var(--musgo); background: var(--card); }
+}
+.qt-scroll-hint { color: var(--musgo); background: rgba(255, 253, 248, 0.85); border-color: rgba(63, 84, 32, 0.35); }
+
+/* Logo 3D (creme + sálvia) numa plaquinha verde-floresta: foi desenhada
+   para fundo escuro, então ali ela aparece como deve. */
+.qt-top__logo, .qt-foot__brand .qt-logo-plate {
+  display: inline-flex; align-items: center;
+  padding: 7px 14px; border-radius: 12px;
+  background: linear-gradient(160deg, #2b3a19, var(--floresta));
+  box-shadow: 0 6px 16px rgba(29, 39, 19, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.qt-top__logo img { height: 30px; width: auto; }
+.qt-foot__brand .qt-logo-plate img { width: 150px; height: auto; }
+@media (max-width: 520px) { .qt-top__logo { padding: 6px 11px; } .qt-top__logo img { height: 24px; } }
+.qt-split__go::after { content: "→"; margin-left: 6px; }
+.qt-split__card--aluno .qt-split__go { white-space: nowrap; }
+@media (max-width: 480px) { .qt-split__card--aluno .qt-split__go { padding: 10px 15px; font-size: 15px; } }
